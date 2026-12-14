@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PustakPostar — मुफ़्त A4 ग्रंथ व पुस्तक पोस्टर निर्माता</title>
+  <meta name="description" content="PustakPostar (पुस्तक पोस्टर स्टूडियो): एक क्लिक में सैकड़ों हिंदी व जैन ग्रंथों के A4 प्रिंट-रेडी पोस्टर, PDF और ZIP तैयार करें। देवनागरी कैलीग्राफी फ़ॉन्ट्स, कस्टम लोगो और टेक्स्ट इफ़ेक्ट्स के साथ।" />
+  <meta name="keywords" content="PustakPostar, पुस्तक पोस्टर स्टूडियो, ग्रंथ पोस्टर, A4 Poster Maker Hindi, Jain Granth Poster, Bulk Book Poster Generator" />
+  <meta name="author" content="PustakPostar" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:site_name" content="PustakPostar" />
+  <meta property="og:title" content="PustakPostar — A4 ग्रंथ व पुस्तक पोस्टर निर्माता" />
+  <meta property="og:description" content="PustakPostar पर सैकड़ों पुस्तकों के A4 पोस्टर, PDF और ZIP एक क्लिक में बनाएँ।" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Akshar:wght@700&family=Alkatra:wght@700&family=Amiko:wght@700&family=Amita:wght@700&family=Anek+Devanagari:wght@700;800&family=Annapurna+SIL:wght@700&family=Arya:wght@700&family=Asar&family=Bakbak+One&family=Baloo+2:wght@700;800&family=Biryani:wght@800;900&family=Cambay:wght@700&family=Dekko&family=Eczar:wght@700;800&family=Gajraj+One&family=Glegoo:wght@700&family=Gotu&family=Halant:wght@700&family=Hind:wght@700&family=IBM+Plex+Sans+Devanagari:wght@700&family=Inknut+Antiqua:wght@700;800&family=Jaini&family=Jaini+Purva&family=Jaldi:wght@700&family=Kadwa:wght@700&family=Kalam:wght@700&family=Karma:wght@700&family=Khand:wght@700&family=Khula:wght@700;800&family=Kurale&family=Laila:wght@700&family=Martel+Sans:wght@800;900&family=Martel:wght@800;900&family=Modak&family=Mukta:wght@700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Noto+Serif+Devanagari:wght@700;800;900&family=Palanquin+Dark:wght@700&family=Palanquin:wght@700&family=Playpen+Sans+Devanagari:wght@700;800&family=Poppins:wght@700;800&family=Pragati+Narrow:wght@700&family=Rajdhani:wght@700&family=Ranga:wght@700&family=Rhodium+Libre&family=Rozha+One&family=Sahitya:wght@700&family=Sarala:wght@700&family=Sarpanch:wght@700;800&family=Sumana:wght@700&family=Sura:wght@700&family=Teko:wght@700&family=Tillana:wght@700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Tiro+Devanagari+Marathi:ital@0;1&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Vesper+Libre:wght@700;900&family=Yantramanav:wght@700;900&family=Yatra+One&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f4f6f5; }
+    #posterPreviewCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- शीर्ष हेडर बार -->
+  <header class="bg-emerald-950 text-white border-b border-emerald-800 px-4 py-3 sticky top-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-amber-300">PustakPostar</h1>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-800 border border-emerald-600 text-[10px] font-bold text-amber-200">पुस्तक पोस्टर स्टूडियो</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-emerald-200">स्थायी A4 प्रिंट साइज़ (210 × 297 मिमी) • असीमित पोस्टर व PDF/ZIP</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnDownloadSinglePng" type="button" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold border border-emerald-600 transition cursor-pointer">
+          वर्तमान PNG
+        </button>
+        <button id="btnDownloadSinglePdf" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-extrabold shadow transition cursor-pointer">
+          वर्तमान PDF
+        </button>
+        <button id="btnDownloadAllZip" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer">
+          सभी ZIP डाउनलोड
+        </button>
+        <button id="btnDownloadAllPdf" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-emerald-950 text-xs sm:text-sm font-black shadow-lg transition cursor-pointer">
+          सभी पोस्टर PDF डाउनलोड
+        </button>
+      </div>
+    </div>
+
+    <!-- प्रगति पट्टी -->
+    <div id="progressBarWrap" class="hidden max-w-[1600px] mx-auto mt-2.5 bg-emerald-900/90 border border-emerald-700 rounded-xl p-2.5">
+      <div class="flex items-center justify-between text-xs font-bold text-amber-200 mb-1">
+        <span id="progressLabel">पोस्टर तैयार हो रहे हैं...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="w-full h-2 bg-emerald-950 rounded-full overflow-hidden">
+        <div id="progressFill" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- सूचना संदेश -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-emerald-950 text-amber-200 border border-amber-400/60 px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-bold"></div>
+
+  <!-- मुख्य कार्यक्षेत्र -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- बायाँ नियंत्रण पैनल -->
+    <section class="lg:col-span-6 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <!-- टैब बटन -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1.5 border-b border-slate-200 gap-1.5">
+        <button id="tabMaster" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-900 text-amber-300 shadow transition cursor-pointer">
+          १. मुख्य डिज़ाइन व लोगो
+        </button>
+        <button id="tabBulkList" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition cursor-pointer">
+          २. पुस्तक सूची
+        </button>
+      </div>
+
+      <!-- टैब १: मुख्य डिज़ाइन -->
+      <div id="panelMaster" class="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[calc(100vh-175px)]">
+
+        <!-- पुस्तक चयन व टेक्स्ट संपादन कार्ड -->
+        <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="btnPrevBook" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-xs font-extrabold cursor-pointer">◀ पिछली</button>
+              <span id="currentBookBadge" class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-xs font-extrabold text-emerald-950">पुस्तक #1 / 101</span>
+              <button id="btnNextBook" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-xs font-extrabold cursor-pointer">अगली ▶</button>
+            </div>
+            <button id="btnAddNewBookSingle" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[11px] font-extrabold cursor-pointer">
+              + नई पुस्तक जोड़ें
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">पुस्तक / ग्रंथ का नाम</label>
+              <textarea id="inputBookTitle" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कृतिकार / लेखक का नाम</label>
+              <textarea id="inputBookAuthor" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-extrabold text-slate-700">प्रकाशक व पता</label>
+              <button id="btnApplyPublisherAll" type="button" class="text-[11px] font-extrabold text-emerald-800 hover:underline cursor-pointer">
+                सभी पुस्तकों पर यही प्रकाशक लगाएँ
+              </button>
+            </div>
+            <textarea id="inputBookPublisher" rows="3" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-extrabold">
+              कवर फ़ोटो चुनें
+              <input id="singleCoverInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="btnRemoveSingleCover" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold cursor-pointer">
+              कवर हटाएँ
+            </button>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-[11px] font-extrabold">
+              इस पुस्तक का अलग पोस्टर चुनें
+              <input id="singleBookBgInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- मल्टी-लोगो मैनेजर कार्ड -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">लोगो सेटिंग (लोगो 1, लोगो 2, लोगो 3...)</h4>
+              <p class="text-[11px] text-amber-800">पोस्टर पर किसी भी लोगो को माउस/उँगली से खींचकर या नीचे स्लाइडर से कहीं भी सेट करें।</p>
+            </div>
+            <button id="btnAddMoreLogo" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[11px] font-extrabold cursor-pointer shrink-0">
+              + नया लोगो जोड़ें
+            </button>
+          </div>
+
+          <div id="logosManagerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+          <div id="activeLogoControlsBox" class="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span id="activeLogoLabel" class="text-[11px] font-extrabold text-emerald-950">चयनित: लोगो 1</span>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-pos="top-left" class="btnLogoQuickPos px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">ऊपर बाएँ</button>
+                <button type="button" data-pos="top-center" class="btnLogoQuickPos px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">ऊपर बीच</button>
+                <button type="button" data-pos="top-right" class="btnLogoQuickPos px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">ऊपर दाएँ</button>
+                <button type="button" data-pos="bottom-left" class="btnLogoQuickPos px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">नीचे बाएँ</button>
+                <button type="button" data-pos="bottom-right" class="btnLogoQuickPos px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">नीचे दाएँ</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="flex justify-between text-[10px] font-bold text-slate-600">
+                  <span>बाएँ-दाएँ (X)</span>
+                  <span id="lblLogoX">14%</span>
+                </label>
+                <input id="rangeLogoX" type="range" min="4" max="96" value="14" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <label class="flex justify-between text-[10px] font-bold text-slate-600">
+                  <span>ऊपर-नीचे (Y)</span>
+                  <span id="lblLogoY">11%</span>
+                </label>
+                <input id="rangeLogoY" type="range" min="4" max="96" value="11" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <label class="flex justify-between text-[10px] font-bold text-slate-600">
+                  <span>आकार (Size)</span>
+                  <span id="lblLogoSize">19%</span>
+                </label>
+                <input id="rangeLogoSize" type="range" min="6" max="45" value="19" class="w-full accent-amber-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- असली पोस्टर बैकग्राउंड डिज़ाइन सेट करने का कार्ड -->
+        <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-950">असली पोस्टर डिज़ाइन (पीछे का बैकग्राउंड)</h3>
+              <p class="text-xs text-emerald-800">एक बैकग्राउंड लगाएँ, १००+ अपलोड करें, या अपने कंप्यूटर का <b>१०,०००–२०,००० पोस्टर फ़ोल्डर</b> जोड़कर ऑटो डिज़ाइन बनवाएँ।</p>
+            </div>
+            <span id="bgStatusBadge" class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-950 text-[11px] font-extrabold shrink-0">डिफ़ॉल्ट डिज़ाइन</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnPickHugeFolder" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-extrabold shadow-sm transition cursor-pointer flex items-center gap-1.5">
+              <span>📁 10k–20k पोस्टर फ़ोल्डर जोड़ें</span>
+            </button>
+            <input id="fallbackFolderInput" type="file" webkitdirectory directory multiple accept="image/*" class="hidden" />
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-xs font-extrabold shadow-sm transition flex items-center gap-2">
+              <span>१ बैकग्राउंड (सभी पर)</span>
+              <input id="customBgDesignInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-2">
+              <span>एक साथ १००+ बैकग्राउंड अपलोड करें</span>
+              <input id="bulkBgDesignsInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <button id="btnResetBgDesign" type="button" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold cursor-pointer">
+              सभी बैकग्राउंड हटाएँ
+            </button>
+          </div>
+
+          <!-- 10,000 - 20,000 पोस्टर फ़ोल्डर से ऑटो डिज़ाइन चुनने का पैनल -->
+          <div id="hugeFolderAutoBox" class="hidden bg-white border border-indigo-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="hugeFolderCountLabel" class="text-xs font-extrabold text-indigo-950">फ़ोल्डर से जुड़े पोस्टर: 0</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnToggleFolderGallery" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[11px] font-extrabold cursor-pointer">
+                  🖼️ अपनी पसंद से पोस्टर चुनें
+                </button>
+                <button id="btnAutoPickSingleBg" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold cursor-pointer">
+                  ✨ ऑटो बदलें
+                </button>
+                <button id="btnAutoAssignAllBooksBg" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-300 text-[11px] font-extrabold cursor-pointer">
+                  ⚡ सभी पर लगाएँ
+                </button>
+              </div>
+            </div>
+
+            <!-- अपनी पसंद से खोजकर या देखकर पोस्टर चुनने की गैलरी -->
+            <div id="folderGalleryPickerWrap" class="space-y-2 pt-1 border-t border-indigo-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input id="inputSearchFolderBg" type="text" placeholder="नाम से पोस्टर खोजें (जैसे: mountains, temple, 105)..." class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-indigo-200 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btnFolderPrevPage" type="button" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-extrabold cursor-pointer">◀</button>
+                <span id="lblFolderPageInfo" class="text-[11px] font-bold text-slate-600 px-1">1 / 1</span>
+                <button id="btnFolderNextPage" type="button" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-extrabold cursor-pointer">▶</button>
+              </div>
+              <div id="folderThumbnailsGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-52 overflow-y-auto p-1 bg-slate-50 rounded-lg border border-slate-200"></div>
+              <div class="flex items-center justify-between text-[11px] text-slate-600">
+                <span>किसी भी पोस्टर पर क्लिक करें — वह तुरंत इस पुस्तक पर लग जाएगा।</span>
+                <button id="btnApplyCurrentFolderBgToAll" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-extrabold cursor-pointer">
+                  यही चुना हुआ पोस्टर सभी पर लगाएँ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- रंग बदलने का पूरा पैनल (Color Customization) -->
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold text-indigo-950">रंग परिवर्तन विकल्प (Colors — सभी पोस्टर के लिए)</h4>
+              <p class="text-[11px] text-indigo-800">पुस्तक नाम, कृतिकार, प्रकाशक, आउटलाइन व बैकग्राउंड का रंग यहाँ से बदलें।</p>
+            </div>
+            <button id="btnResetColors" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-300 hover:bg-indigo-100 text-indigo-900 text-[11px] font-extrabold cursor-pointer shrink-0">
+              डिफ़ॉल्ट रंग करें
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">पुस्तक नाम रंग</span>
+              <input id="colorTitleText" type="color" value="#fde047" class="w-7 h-7 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">कृतिकार रंग</span>
+              <input id="colorAuthorText" type="color" value="#22d3ee" class="w-7 h-7 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">प्रकाशक रंग</span>
+              <input id="colorPubText" type="color" value="#d9f99d" class="w-7 h-7 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">टेक्स्ट आउटलाइन</span>
+              <input id="colorTextStroke" type="color" value="#03110c" class="w-7 h-7 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">बैकग्राउंड रंग</span>
+              <input id="colorBgMain" type="color" value="#07281e" class="w-7 h-7 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">बेल-बूटा/बॉर्डर</span>
+              <input id="colorOrnament" type="color" value="#b5c965" class="w-7 h-7 rounded" />
+            </label>
+          </div>
+
+          <!-- त्वरित कलर थीम प्रीसेट -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="text-[11px] font-bold text-slate-600 mr-1">त्वरित थीम:</span>
+            <button type="button" data-theme="emerald" class="btnColorTheme px-2.5 py-1 rounded-lg bg-emerald-900 text-amber-300 text-[11px] font-extrabold cursor-pointer">शाही हरा</button>
+            <button type="button" data-theme="maroon" class="btnColorTheme px-2.5 py-1 rounded-lg bg-red-950 text-amber-300 text-[11px] font-extrabold cursor-pointer">शाही मैरून</button>
+            <button type="button" data-theme="royalBlue" class="btnColorTheme px-2.5 py-1 rounded-lg bg-blue-950 text-yellow-300 text-[11px] font-extrabold cursor-pointer">नीला-सुनहरा</button>
+            <button type="button" data-theme="saffron" class="btnColorTheme px-2.5 py-1 rounded-lg bg-amber-100 text-red-900 border border-amber-400 text-[11px] font-extrabold cursor-pointer">केसरिया-क्रीम</button>
+            <button type="button" data-theme="purple" class="btnColorTheme px-2.5 py-1 rounded-lg bg-purple-950 text-amber-200 text-[11px] font-extrabold cursor-pointer">बैंगनी-स्वर्ण</button>
+          </div>
+        </div>
+
+        <!-- टेक्स्ट इफ़ेक्ट्स पैनल (Drop, Glow, Echo, Outline, Background, Splice, Hollow, Neon, Glitch, 3D, Curve आदि) -->
+        <div class="bg-purple-50/80 border border-purple-200 rounded-xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold text-purple-950">टेक्स्ट इफ़ेक्ट्स व आकार (Text Effects & Curve)</h4>
+              <p class="text-[11px] text-purple-800">शीर्षक और कृतिकार/प्रकाशक पर Drop, Glow, Neon, 3D, Hollow, Glitch, Background व Curve लगाएँ।</p>
+            </div>
+            <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-purple-200 shadow-xs cursor-pointer">
+              <span class="text-[11px] font-extrabold text-slate-700">इफ़ेक्ट रंग</span>
+              <input id="colorEffectCustom" type="color" value="#03110c" class="w-6 h-6 rounded" />
+            </label>
+          </div>
+
+          <!-- शीर्षक इफ़ेक्ट विज़ुअल ग्रिड -->
+          <div>
+            <span class="block text-[11px] font-extrabold text-slate-700 mb-1.5">१. पुस्तक नाम (शीर्षक) का इफ़ेक्ट चुनें:</span>
+            <div id="titleEffectCardsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+              <button type="button" data-fx="none" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-slate-800">अक</div>
+                <div class="text-[10px] font-bold text-slate-600 mt-0.5">None</div>
+              </button>
+              <button type="button" data-fx="outline" class="btnTitleFx p-2 rounded-xl border-2 border-purple-600 text-center bg-purple-50 transition cursor-pointer">
+                <div class="text-sm font-black text-amber-400" style="-webkit-text-stroke: 1px #064e3b;">अक</div>
+                <div class="text-[10px] font-extrabold text-purple-900 mt-0.5">Outline</div>
+              </button>
+              <button type="button" data-fx="drop" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-purple-700" style="text-shadow: 2px 3px 3px rgba(0,0,0,0.45);">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Drop</div>
+              </button>
+              <button type="button" data-fx="glow" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-purple-700" style="text-shadow: 0 0 8px #a855f7;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Glow</div>
+              </button>
+              <button type="button" data-fx="echo" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-purple-700" style="text-shadow: 2px 2px 0 #c084fc, 4px 4px 0 #e9d5ff;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Echo</div>
+              </button>
+              <button type="button" data-fx="background" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="inline-block px-1.5 rounded bg-purple-200 text-sm font-black text-purple-900">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Background</div>
+              </button>
+              <button type="button" data-fx="splice" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-transparent" style="-webkit-text-stroke: 1.2px #7e22ce; text-shadow: 2px 2px 0 #d8b4fe;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Splice</div>
+              </button>
+              <button type="button" data-fx="hollow" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-transparent" style="-webkit-text-stroke: 1.3px #7e22ce;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Hollow</div>
+              </button>
+              <button type="button" data-fx="neon" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-white" style="-webkit-text-stroke: 1px #c026d3; text-shadow: 0 0 8px #e879f9;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Neon</div>
+              </button>
+              <button type="button" data-fx="glitch" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-fuchsia-600" style="text-shadow: -2px 0 #06b6d4, 2px 0 #f43f5e;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Glitch</div>
+              </button>
+              <button type="button" data-fx="retro70s" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-amber-400" style="text-shadow: 1px 1px 0 #78350f, 2px 2px 0 #78350f, 3px 3px 0 #451a03;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">70s 3D</div>
+              </button>
+              <button type="button" data-fx="screenprint" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-pink-100" style="-webkit-text-stroke: 1px #831843; text-shadow: 2px 2px 0 #be185d, 4px 4px 0 #f9a8d4;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">3D Extrude</div>
+              </button>
+              <button type="button" data-fx="bubble" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-cyan-400" style="-webkit-text-stroke: 1.5px #164e63;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Bubble</div>
+              </button>
+              <button type="button" data-fx="graffiti" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-emerald-100" style="-webkit-text-stroke: 1.5px #052e16; text-shadow: 2px 3px 0 #052e16;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Graffiti</div>
+              </button>
+              <button type="button" data-fx="gold3d" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-yellow-500" style="text-shadow: 0 2px 0 #92400e, 0 4px 5px rgba(0,0,0,0.5);">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">शाही स्वर्ण</div>
+              </button>
+              <button type="button" data-fx="emboss" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-amber-300" style="text-shadow: -1px -1px 1px #fff, 2px 2px 2px #000;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Emboss</div>
+              </button>
+              <button type="button" data-fx="lift" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-slate-800" style="text-shadow: 0 6px 8px rgba(0,0,0,0.55);">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">Lift</div>
+              </button>
+              <button type="button" data-fx="doubleBorder" class="btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer">
+                <div class="text-sm font-black text-yellow-300" style="-webkit-text-stroke: 1px #b91c1c; text-shadow: 0 0 3px #fff;">अक</div>
+                <div class="text-[10px] font-bold text-slate-700 mt-0.5">डबल बॉर्डर</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thickness/Intensity, Curve और कृतिकार/प्रकाशक इफ़ेक्ट -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-white px-2.5 py-2 rounded-xl border border-purple-200">
+              <label class="flex justify-between text-[10px] font-extrabold text-slate-700 mb-1">
+                <span>इफ़ेक्ट मोटाई / तीव्रता</span>
+                <span id="lblEffectThickness">50%</span>
+              </label>
+              <input id="rangeEffectThickness" type="range" min="10" max="100" value="50" class="w-full accent-purple-700" />
+            </div>
+            <div class="bg-white px-2.5 py-2 rounded-xl border border-purple-200">
+              <label class="flex justify-between text-[10px] font-extrabold text-slate-700 mb-1">
+                <span>Shape: Curve (घुमाव)</span>
+                <span id="lblTitleCurve">0%</span>
+              </label>
+              <input id="rangeTitleCurve" type="range" min="-60" max="60" value="0" class="w-full accent-purple-700" />
+            </div>
+            <div class="bg-white px-2.5 py-2 rounded-xl border border-purple-200">
+              <label class="block text-[10px] font-extrabold text-slate-700 mb-1">कृतिकार व प्रकाशक इफ़ेक्ट</label>
+              <select id="selectBodyEffect" class="w-full text-[11px] font-extrabold text-purple-950 bg-transparent focus:outline-none">
+                <option value="outline" selected>Outline (साफ़ बॉर्डर)</option>
+                <option value="drop">Drop Shadow (परछाई)</option>
+                <option value="glow">Glow (चमक)</option>
+                <option value="background">Background Pill (पट्टी)</option>
+                <option value="retro70s">3D उभार (70s)</option>
+                <option value="none">सामान्य (None)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- फ़ॉन्ट व एक्सपोर्ट गुणवत्ता -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">हिंदी कैलीग्राफी फ़ॉन्ट, आकार व प्रिंट गुणवत्ता (A4)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">पुस्तक नाम का फ़ॉन्ट (सभी देवनागरी श्रेणियाँ)</label>
+              <select id="selectTitleFont" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-emerald-950">
+                <optgroup label="३. पोस्टर, बैनर और बड़े शीर्षक (Display)">
+                  <option value="Rozha One" selected>Rozha One — शाही मोटा हेडिंग</option>
+                  <option value="Modak">Modak — बहुत मोटा, गोल व कलात्मक</option>
+                  <option value="Jaini">Jaini — पारंपरिक जैन ग्रंथ/शिलालेख शैली</option>
+                  <option value="Jaini Purva">Jaini Purva — प्राचीन जैन लिपि डिस्प्ले</option>
+                  <option value="Gajraj One">Gajraj One — अति-मोटा गजराज पोस्टर फ़ॉन्ट</option>
+                  <option value="Yatra One">Yatra One — नाटकीय ब्रश कैलीग्राफी</option>
+                  <option value="Bakbak One">Bakbak One — अति-बोल्ड पोस्टर हेडिंग</option>
+                  <option value="Baloo 2">Baloo 2 — गोल व आकर्षक पोस्टर शीर्षक</option>
+                  <option value="Teko">Teko — ऊँचा और दमदार बैनर शीर्षक</option>
+                  <option value="Alkatra">Alkatra — कलात्मक उत्सव डिस्प्ले</option>
+                  <option value="Biryani">Biryani — चौड़ा और बोल्ड हेडिंग</option>
+                  <option value="Sarpanch">Sarpanch — चौकोर कोणीय पोस्टर टाइटल</option>
+                </optgroup>
+                <optgroup label="४. कैलीग्राफी, सजावटी और हस्तलिखित">
+                  <option value="Amita">Amita — घुमावदार हैंड-लेटरिंग कैलीग्राफी</option>
+                  <option value="Tillana">Tillana — कलात्मक सुलेख कैलीग्राफी</option>
+                  <option value="Kalam">Kalam — हस्तलिखित कलम सुलेख</option>
+                  <option value="Laila">Laila — सुंदर सजावटी देवनागरी</option>
+                  <option value="Ranga">Ranga — जीवंत ब्रश कैलीग्राफी</option>
+                  <option value="Dekko">Dekko — स्वच्छ हस्तलिखित पोस्टर</option>
+                  <option value="Playpen Sans Devanagari">Playpen Sans — आधुनिक हैंड-लेटरिंग</option>
+                </optgroup>
+                <optgroup label="२. पारंपरिक, साहित्यिक और ग्रंथ (Serif)">
+                  <option value="Tiro Devanagari Sanskrit">Tiro Devanagari Sanskrit — संस्कृत/प्राकृत ग्रंथ</option>
+                  <option value="Tiro Devanagari Hindi">Tiro Devanagari Hindi — पारंपरिक हिंदी ग्रंथ</option>
+                  <option value="Tiro Devanagari Marathi">Tiro Devanagari Marathi — मराठी ग्रंथ शैली</option>
+                  <option value="Noto Serif Devanagari">Noto Serif Devanagari — शास्त्रीय ग्रंथ सेरिफ़</option>
+                  <option value="Annapurna SIL">Annapurna SIL — पारंपरिक साहित्यिक लिपि</option>
+                  <option value="Karma">Karma — साहित्यिक व औपचारिक शीर्षक</option>
+                  <option value="Sahitya">Sahitya — ग्रंथ व साहित्य शैली</option>
+                  <option value="Eczar">Eczar — साहित्यिक शास्त्रीय हेडिंग</option>
+                  <option value="Vesper Libre">Vesper Libre — भव्य संपादकीय शीर्षक</option>
+                  <option value="Inknut Antiqua">Inknut Antiqua — प्राचीन पांडुलिपि शैली</option>
+                  <option value="Martel">Martel — क्लासिक कलात्मक सेरिफ़</option>
+                  <option value="Sura">Sura — पारंपरिक सेरिफ़ शीर्षक</option>
+                  <option value="Asar">Asar — शास्त्रीय साहित्यिक फ़ॉन्ट</option>
+                  <option value="Kurale">Kurale — कलात्मक घुमावदार सेरिफ़</option>
+                  <option value="Sumana">Sumana — ग्रंथ मुद्रण शैली</option>
+                  <option value="Kadwa">Kadwa — सुस्पष्ट सेरिफ़ हेडिंग</option>
+                  <option value="Rhodium Libre">Rhodium Libre — औपचारिक शिलालेख शैली</option>
+                  <option value="Glegoo">Glegoo — संतुलित शास्त्रीय फ़ॉन्ट</option>
+                  <option value="Aparajita">Aparajita — पारंपरिक क्लासिक देवनागरी</option>
+                  <option value="Kokila">Kokila — साहित्यिक देवनागरी शैली</option>
+                  <option value="Utsaah">Utsaah — पारंपरिक मुद्रण देवनागरी</option>
+                </optgroup>
+                <optgroup label="१. सामान्य लेखन और पठनीयता (Sans-Serif)">
+                  <option value="Noto Sans Devanagari">Noto Sans — आधुनिक मानक देवनागरी</option>
+                  <option value="Hind">Hind — स्वच्छ व पठनीय शीर्षक</option>
+                  <option value="Mukta">Mukta — संतुलित आधुनिक देवनागरी</option>
+                  <option value="Poppins">Poppins — आधुनिक ज्यामितीय फ़ॉन्ट</option>
+                  <option value="Anek Devanagari">Anek Devanagari — बहुमुखी बोल्ड फ़ॉन्ट</option>
+                  <option value="Anek Devanagari SemiCondensed">Anek Devanagari SemiCondensed</option>
+                  <option value="Anek Devanagari Condensed">Anek Devanagari Condensed</option>
+                  <option value="Saral Devanagari">Saral Devanagari</option>
+                  <option value="Linotype Devanagari">Linotype Devanagari</option>
+                  <option value="Noto Serif Devanagari Condensed">Noto Serif Devanagari Condensed</option>
+                  <option value="Rajdhani">Rajdhani — आधुनिक चौकोर हेडिंग</option>
+                  <option value="Khand">Khand — संक्षिप्त व प्रभावशाली शीर्षक</option>
+                  <option value="Palanquin">Palanquin — साफ़ व संतुलित फ़ॉन्ट</option>
+                  <option value="Palanquin Dark">Palanquin Dark — गहरा बोल्ड शीर्षक</option>
+                  <option value="Martel Sans">Martel Sans — दमदार क्लासिक हेडिंग</option>
+                  <option value="Akshar">Akshar — आधुनिक डिस्प्ले सैंस</option>
+                  <option value="Arya">Arya — स्पष्ट देवनागरी शीर्षक</option>
+                  <option value="Gotu">Gotu — कोमल साहित्यिक सैंस</option>
+                  <option value="Halant">Halant — पारंपरिक सैंस-सेरिफ़</option>
+                  <option value="Yantramanav">Yantramanav — आधुनिक सुस्पष्ट फ़ॉन्ट</option>
+                  <option value="IBM Plex Sans Devanagari">IBM Plex Sans — प्रोफेशनल सैंस</option>
+                  <option value="Pragati Narrow">Pragati Narrow — संकरा पोस्टर शीर्षक</option>
+                  <option value="Sarala">Sarala — सरल व स्पष्ट देवनागरी</option>
+                  <option value="Khula">Khula — खुला व पठनीय फ़ॉन्ट</option>
+                  <option value="Cambay">Cambay — साफ़ मुद्रण फ़ॉन्ट</option>
+                  <option value="Jaldi">Jaldi — आधुनिक तेज़ सैंस</option>
+                  <option value="Amiko">Amiko — संतुलित पठनीय फ़ॉन्ट</option>
+                  <option value="Nirmala UI">Nirmala UI — मानक सिस्टम देवनागरी</option>
+                </optgroup>
+                <optgroup label="५. श्री देवनागरी (Shree Devanagari) व विशिष्ट सीरीज़">
+                  <option value="Shree Devanagari 4980">Shree Devanagari 4980</option>
+                  <option value="Shree Devanagari 2485">Shree Devanagari 2485</option>
+                  <option value="Shree Devanagari 2479">Shree Devanagari 2479</option>
+                  <option value="Shree Devanagari 5073">Shree Devanagari 5073</option>
+                  <option value="Shree Devanagari 1008">Shree Devanagari 1008</option>
+                  <option value="Shree Devanagari 4955">Shree Devanagari 4955</option>
+                  <option value="Shree Devanagari 1002">Shree Devanagari 1002</option>
+                  <option value="Shree Devanagari 4995">Shree Devanagari 4995</option>
+                  <option value="Shree Devanagari 4545">Shree Devanagari 4545</option>
+                  <option value="Shree Devanagari 5620">Shree Devanagari 5620</option>
+                  <option value="Shree Devanagari 6080">Shree Devanagari 6080</option>
+                  <option value="Shree Devanagari 5994">Shree Devanagari 5994</option>
+                  <option value="Shree Devanagari 5038">Shree Devanagari 5038</option>
+                  <option value="Shree Devanagari 5029">Shree Devanagari 5029</option>
+                  <option value="Shree Devanagari 4600">Shree Devanagari 4600</option>
+                  <option value="Shree Devanagari 2492">Shree Devanagari 2492</option>
+                  <option value="Shree Devanagari 6018">Shree Devanagari 6018</option>
+                  <option value="Shree Devanagari 4919">Shree Devanagari 4919</option>
+                  <option value="Shree Devanagari 2475">Shree Devanagari 2475</option>
+                  <option value="Shree Devanagari 2395">Shree Devanagari 2395</option>
+                  <option value="Shree Devanagari 3588">Shree Devanagari 3588</option>
+                  <option value="Shree Devanagari 0700">Shree Devanagari 0700</option>
+                  <option value="Shree Devanagari 2474">Shree Devanagari 2474</option>
+                  <option value="Shree Devanagari 0741">Shree Devanagari 0741</option>
+                  <option value="Shree Devanagari 4612">Shree Devanagari 4612</option>
+                  <option value="Shree Devanagari 4602">Shree Devanagari 4602</option>
+                  <option value="Shree Devanagari 2303">Shree Devanagari 2303</option>
+                  <option value="Shree Devanagari 4622">Shree Devanagari 4622</option>
+                  <option value="Shree Devanagari 6074">Shree Devanagari 6074</option>
+                  <option value="Shree Devanagari 5006">Shree Devanagari 5006</option>
+                  <option value="Shree Devanagari 4930">Shree Devanagari 4930</option>
+                  <option value="Shree Devanagari 5079">Shree Devanagari 5079</option>
+                  <option value="Shree Devanagari 5028">Shree Devanagari 5028</option>
+                  <option value="Shree Devanagari 5680">Shree Devanagari 5680</option>
+                  <option value="Shree Devanagari 5668">Shree Devanagari 5668</option>
+                  <option value="Shree Devanagari 5655">Shree Devanagari 5655</option>
+                  <option value="Shree Devanagari 4917">Shree Devanagari 4917</option>
+                  <option value="Shree Devanagari 5043">Shree Devanagari 5043</option>
+                  <option value="Shree Devanagari 5021">Shree Devanagari 5021</option>
+                  <option value="Shree Devanagari 5052">Shree Devanagari 5052</option>
+                  <option value="Shree Devanagari 4999">Shree Devanagari 4999</option>
+                  <option value="Shree Devanagari 6032">Shree Devanagari 6032</option>
+                  <option value="Shree Devanagari 5081">Shree Devanagari 5081</option>
+                  <option value="Shree Devanagari 4978">Shree Devanagari 4978</option>
+                  <option value="Shree Devanagari 4990">Shree Devanagari 4990</option>
+                  <option value="Shree Devanagari 0706">Shree Devanagari 0706</option>
+                  <option value="Shree Devanagari 0708">Shree Devanagari 0708</option>
+                  <option value="Shree Devanagari 0713">Shree Devanagari 0713</option>
+                  <option value="Shree Devanagari 0714">Shree Devanagari 0714</option>
+                  <option value="Shree Devanagari 0721">Shree Devanagari 0721</option>
+                  <option value="Shree Devanagari 0726">Shree Devanagari 0726</option>
+                  <option value="Shree Devanagari 0997">Shree Devanagari 0997</option>
+                  <option value="Shree Devanagari 4623">Shree Devanagari 4623</option>
+                  <option value="Shree Devanagari 4636">Shree Devanagari 4636</option>
+                  <option value="Shree Devanagari 4681">Shree Devanagari 4681</option>
+                  <option value="Shree Devanagari 4901">Shree Devanagari 4901</option>
+                  <option value="Shree Devanagari 4903">Shree Devanagari 4903</option>
+                  <option value="Shree Devanagari 4912">Shree Devanagari 4912</option>
+                  <option value="Shree Devanagari 4931">Shree Devanagari 4931</option>
+                  <option value="Shree Devanagari 4942">Shree Devanagari 4942</option>
+                  <option value="Shree Devanagari 4945">Shree Devanagari 4945</option>
+                  <option value="Shree Devanagari 4954">Shree Devanagari 4954</option>
+                  <option value="Shree Devanagari 4959">Shree Devanagari 4959</option>
+                  <option value="Shree Devanagari 4985">Shree Devanagari 4985</option>
+                  <option value="Shree Devanagari 5002">Shree Devanagari 5002</option>
+                  <option value="Shree Devanagari 5004">Shree Devanagari 5004</option>
+                  <option value="Shree Devanagari 5017">Shree Devanagari 5017</option>
+                  <option value="Shree Devanagari 5049">Shree Devanagari 5049</option>
+                  <option value="Shree Devanagari 5058">Shree Devanagari 5058</option>
+                  <option value="Shree Devanagari 5059">Shree Devanagari 5059</option>
+                  <option value="Shree Devanagari 5064">Shree Devanagari 5064</option>
+                  <option value="Shree Devanagari 5068">Shree Devanagari 5068</option>
+                  <option value="Shree Devanagari 5071">Shree Devanagari 5071</option>
+                  <option value="Shree Devanagari 5093">Shree Devanagari 5093</option>
+                  <option value="Shree Devanagari 5613">Shree Devanagari 5613</option>
+                  <option value="Shree Devanagari 5623">Shree Devanagari 5623</option>
+                  <option value="Shree Devanagari 5632">Shree Devanagari 5632</option>
+                  <option value="Shree Devanagari 5664">Shree Devanagari 5664</option>
+                  <option value="Shree Devanagari 5675">Shree Devanagari 5675</option>
+                  <option value="Shree Devanagari 5693">Shree Devanagari 5693</option>
+                  <option value="Shree Devanagari 5941">Shree Devanagari 5941</option>
+                  <option value="Shree Devanagari 5991">Shree Devanagari 5991</option>
+                  <option value="Shree Devanagari 6013">Shree Devanagari 6013</option>
+                  <option value="Shree Devanagari 6033">Shree Devanagari 6033</option>
+                  <option value="Shree Devanagari 6035">Shree Devanagari 6035</option>
+                  <option value="Shree Devanagari 6036">Shree Devanagari 6036</option>
+                  <option value="Shree Devanagari 6045">Shree Devanagari 6045</option>
+                  <option value="Shree Devanagari 6049">Shree Devanagari 6049</option>
+                  <option value="Shree Devanagari 6056">Shree Devanagari 6056</option>
+                  <option value="Shree Devanagari 6061">Shree Devanagari 6061</option>
+                  <option value="Shree Devanagari 6079">Shree Devanagari 6079</option>
+                  <option value="Shree Devanagari 6081">Shree Devanagari 6081</option>
+                  <option value="Shree Dev 4934">Shree Dev 4934</option>
+                  <option value="Baadshah">Baadshah</option>
+                  <option value="Koyla Devanagari">कोयला देवनागरी (Koyla Devanagari)</option>
+                  <option value="Tuku">Tuku</option>
+                  <option value="Indic Screen Sans">Indic Screen Sans</option>
+                  <option value="Greta Sans Devanagari Compressed">Greta Sans Devanagari Compressed</option>
+                  <option value="Greta Sans Devanagari Condensed">Greta Sans Devanagari Condensed</option>
+                  <option value="Lava Devanagari">लावा देवनागरी (Lava Devanagari)</option>
+                  <option value="Quantum Devanagari">क्वांटम देवनागरी (Quantum Devanagari)</option>
+                  <option value="Bhavuka">Bhavuka</option>
+                  <option value="Greta Sans Devanagari">Greta Sans Devanagari</option>
+                  <option value="Baloo">Baloo</option>
+                  <option value="Begum Devanagari">बेगम देवनागरी (Begum Devanagari)</option>
+                  <option value="Munshi Devanagari">मुंशी देवनागरी (Munshi Devanagari)</option>
+                  <option value="Fedra Sans Devanagari">फेड्रा सान्स देवनागरी (Fedra Sans)</option>
+                  <option value="October Devanagari">October Devanagari</option>
+                  <option value="October Devanagari Compressed">October Devanagari Compressed</option>
+                  <option value="November Devanagari">November Devanagari</option>
+                  <option value="November Devanagari Compressed">November Devanagari Compressed</option>
+                  <option value="November Devanagari Condensed">November Devanagari Condensed</option>
+                  <option value="Lini Devanagari">Lini Devanagari</option>
+                  <option value="FitDevanagari">FitDevanagari</option>
+                  <option value="Devanagari OTS">Devanagari OTS</option>
+                  <option value="Utah">Utah</option>
+                  <option value="Raah Devanagari">Raah Devanagari</option>
+                  <option value="Ouma Devanagari">Ouma Devanagari</option>
+                  <option value="Peridot Devanagari">Peridot Devanagari</option>
+                  <option value="Maku Devanagari">Maku Devanagari</option>
+                  <option value="Vesper pro Devanagari">Vesper pro Devanagari</option>
+                  <option value="Chikki Devanagari">Chikki Devanagari</option>
+                  <option value="DIN Next Devanagari">DIN Next Devanagari</option>
+                  <option value="Neue Frutiger Devanagari">Neue Frutiger Devanagari</option>
+                  <option value="Swiss 721 Devanagari">Swiss 721 Devanagari</option>
+                  <option value="ITF Devanagari">ITF Devanagari</option>
+                  <option value="Sarvatrik Devanagari">Sarvatrik Devanagari</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">कृतिकार व प्रकाशक का फ़ॉन्ट</label>
+              <select id="selectBodyFont" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-emerald-950">
+                <optgroup label="१. सामान्य लेखन और पठनीयता (Sans-Serif)">
+                  <option value="Noto Sans Devanagari" selected>Noto Sans — साफ़ व स्पष्ट देवनागरी</option>
+                  <option value="Hind">Hind — अत्यधिक पठनीय बॉडी फ़ॉन्ट</option>
+                  <option value="Mukta">Mukta — स्वच्छ पुस्तक व पता फ़ॉन्ट</option>
+                  <option value="Poppins">Poppins — आधुनिक साफ़ फ़ॉन्ट</option>
+                  <option value="Anek Devanagari">Anek Devanagari — स्पष्ट बोल्ड देवनागरी</option>
+                  <option value="Martel Sans">Martel Sans — स्पष्ट क्लासिक शैली</option>
+                  <option value="Palanquin">Palanquin — संतुलित पठनीय फ़ॉन्ट</option>
+                  <option value="Palanquin Dark">Palanquin Dark — गहरा स्पष्ट फ़ॉन्ट</option>
+                  <option value="Rajdhani">Rajdhani — आधुनिक सुस्पष्ट फ़ॉन्ट</option>
+                  <option value="Khand">Khand — संक्षिप्त व स्पष्ट फ़ॉन्ट</option>
+                  <option value="Arya">Arya — सरल पठनीय देवनागरी</option>
+                  <option value="Gotu">Gotu — सौम्य देवनागरी शैली</option>
+                  <option value="Halant">Halant — पारंपरिक पठनीय फ़ॉन्ट</option>
+                  <option value="Yantramanav">Yantramanav — साफ़ व आधुनिक</option>
+                  <option value="IBM Plex Sans Devanagari">IBM Plex Sans — प्रोफेशनल लेखन</option>
+                  <option value="Sarala">Sarala — सरल देवनागरी</option>
+                  <option value="Khula">Khula — साफ़ व खुला फ़ॉन्ट</option>
+                  <option value="Cambay">Cambay — मुद्रण उपयुक्त फ़ॉन्ट</option>
+                  <option value="Jaldi">Jaldi — सुगम पठनीय फ़ॉन्ट</option>
+                  <option value="Akshar">Akshar — स्पष्ट सैंस फ़ॉन्ट</option>
+                  <option value="Amiko">Amiko — संतुलित लेखन फ़ॉन्ट</option>
+                  <option value="Pragati Narrow">Pragati Narrow — संकरा स्पष्ट फ़ॉन्ट</option>
+                  <option value="Sarpanch">Sarpanch — सशक्त लेखन फ़ॉन्ट</option>
+                  <option value="Nirmala UI">Nirmala UI — मानक देवनागरी</option>
+                </optgroup>
+                <optgroup label="२. पारंपरिक, साहित्यिक और ग्रंथ (Serif)">
+                  <option value="Noto Serif Devanagari">Noto Serif Devanagari — शास्त्रीय ग्रंथ सेरिफ़</option>
+                  <option value="Tiro Devanagari Hindi">Tiro Devanagari Hindi — पारंपरिक ग्रंथ शैली</option>
+                  <option value="Tiro Devanagari Marathi">Tiro Devanagari Marathi — मराठी/संस्कृत ग्रंथ</option>
+                  <option value="Tiro Devanagari Sanskrit">Tiro Devanagari Sanskrit — संस्कृत ग्रंथ शैली</option>
+                  <option value="Annapurna SIL">Annapurna SIL — साहित्यिक देवनागरी</option>
+                  <option value="Martel">Martel — क्लासिक साहित्यिक शैली</option>
+                  <option value="Karma">Karma — औपचारिक साहित्यिक शैली</option>
+                  <option value="Sahitya">Sahitya — ग्रंथ व साहित्य शैली</option>
+                  <option value="Eczar">Eczar — साहित्यिक शास्त्रीय शैली</option>
+                  <option value="Vesper Libre">Vesper Libre — शास्त्रीय सेरिफ़ शैली</option>
+                  <option value="Inknut Antiqua">Inknut Antiqua — पारंपरिक ग्रंथ शैली</option>
+                  <option value="Kadwa">Kadwa — सुस्पष्ट सेरिफ़ फ़ॉन्ट</option>
+                  <option value="Kurale">Kurale — कलात्मक सेरिफ़</option>
+                  <option value="Sumana">Sumana — पुस्तक मुद्रण शैली</option>
+                  <option value="Sura">Sura — पारंपरिक सेरिफ़</option>
+                  <option value="Asar">Asar — शास्त्रीय शैली</option>
+                  <option value="Aparajita">Aparajita — पारंपरिक देवनागरी</option>
+                  <option value="Kokila">Kokila — साहित्यिक देवनागरी</option>
+                  <option value="Utsaah">Utsaah — पारंपरिक मुद्रण शैली</option>
+                </optgroup>
+                <optgroup label="३ व ४. कैलीग्राफी व डिस्प्ले फ़ॉन्ट्स">
+                  <option value="Yatra One">Yatra One — पारंपरिक ब्रश कैलीग्राफी</option>
+                  <option value="Amita">Amita — घुमावदार हैंड-लेटरिंग</option>
+                  <option value="Tillana">Tillana — कलात्मक सुलेख कैलीग्राफी</option>
+                  <option value="Kalam">Kalam — हस्तलिखित कलम सुलेख</option>
+                  <option value="Laila">Laila — सुंदर सजावटी देवनागरी</option>
+                  <option value="Ranga">Ranga — ब्रश कैलीग्राफी</option>
+                  <option value="Dekko">Dekko — हस्तलिखित शैली</option>
+                  <option value="Jaini">Jaini — जैन ग्रंथ शैली</option>
+                  <option value="Rozha One">Rozha One — शाही मोटा फ़ॉन्ट</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <!-- AMS फ़ॉन्ट सीरीज़ या कस्टम फ़ॉन्ट (.ttf / .otf) और कैलीग्राफी घुमाव (Swash) -->
+          <div class="bg-amber-50/90 border border-amber-300 rounded-xl p-2.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-amber-950">AMS / श्री देवनागरी / Kruti Dev / कस्टम फ़ॉन्ट (.TTF / .OTF)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[11px] font-extrabold shadow-sm">
+                AMS / श्री देवनागरी फ़ाइल चुनें (.ttf/.otf)
+                <input id="customFontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2" multiple class="hidden" />
+              </label>
+              <select id="selectAmsPreset" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-[11px] font-bold text-amber-950">
+                <option value="">-- AMS / श्री देवनागरी नाम चुनें --</option>
+                <optgroup label="AMS फ़ॉन्ट सीरीज़">
+                  <option value="AMS Aakash">AMS Aakash</option>
+                  <option value="AMS Aaditya">AMS Aaditya</option>
+                  <option value="AMS Aayush">AMS Aayush</option>
+                  <option value="AMS Abheejit">AMS Abheejit</option>
+                  <option value="AMS Abhimanyu">AMS Abhimanyu</option>
+                  <option value="AMS Adiyogi">AMS Adiyogi</option>
+                  <option value="AMS Akruti">AMS Akruti</option>
+                  <option value="AMS Amar">AMS Amar</option>
+                  <option value="AMS Jivan">AMS Jivan</option>
+                </optgroup>
+                <optgroup label="श्री देवनागरी (Shree Devanagari)">
+                  <option value="Shree Devanagari 4980">Shree Devanagari 4980</option>
+                  <option value="Shree Devanagari 2485">Shree Devanagari 2485</option>
+                  <option value="Shree Devanagari 2479">Shree Devanagari 2479</option>
+                  <option value="Shree Devanagari 5073">Shree Devanagari 5073</option>
+                  <option value="Shree Devanagari 1008">Shree Devanagari 1008</option>
+                  <option value="Shree Devanagari 4955">Shree Devanagari 4955</option>
+                  <option value="Shree Devanagari 1002">Shree Devanagari 1002</option>
+                  <option value="Shree Devanagari 4995">Shree Devanagari 4995</option>
+                  <option value="Shree Devanagari 4545">Shree Devanagari 4545</option>
+                  <option value="Shree Devanagari 5620">Shree Devanagari 5620</option>
+                  <option value="Shree Devanagari 6080">Shree Devanagari 6080</option>
+                  <option value="Shree Devanagari 5994">Shree Devanagari 5994</option>
+                  <option value="Shree Devanagari 5038">Shree Devanagari 5038</option>
+                  <option value="Shree Devanagari 5029">Shree Devanagari 5029</option>
+                  <option value="Shree Devanagari 4600">Shree Devanagari 4600</option>
+                  <option value="Shree Devanagari 2492">Shree Devanagari 2492</option>
+                  <option value="Shree Devanagari 6018">Shree Devanagari 6018</option>
+                  <option value="Shree Devanagari 4919">Shree Devanagari 4919</option>
+                  <option value="Shree Devanagari 2475">Shree Devanagari 2475</option>
+                  <option value="Shree Devanagari 2395">Shree Devanagari 2395</option>
+                  <option value="Shree Devanagari 3588">Shree Devanagari 3588</option>
+                  <option value="Shree Devanagari 0700">Shree Devanagari 0700</option>
+                  <option value="Shree Devanagari 2474">Shree Devanagari 2474</option>
+                  <option value="Shree Devanagari 0741">Shree Devanagari 0741</option>
+                  <option value="Shree Devanagari 4612">Shree Devanagari 4612</option>
+                  <option value="Shree Devanagari 4602">Shree Devanagari 4602</option>
+                  <option value="Shree Devanagari 2303">Shree Devanagari 2303</option>
+                  <option value="Shree Devanagari 4622">Shree Devanagari 4622</option>
+                  <option value="Shree Devanagari 6074">Shree Devanagari 6074</option>
+                  <option value="Shree Devanagari 5006">Shree Devanagari 5006</option>
+                  <option value="Shree Devanagari 4930">Shree Devanagari 4930</option>
+                  <option value="Shree Devanagari 5079">Shree Devanagari 5079</option>
+                  <option value="Shree Devanagari 5028">Shree Devanagari 5028</option>
+                  <option value="Shree Devanagari 5680">Shree Devanagari 5680</option>
+                  <option value="Shree Devanagari 5668">Shree Devanagari 5668</option>
+                  <option value="Shree Devanagari 5655">Shree Devanagari 5655</option>
+                  <option value="Shree Devanagari 4917">Shree Devanagari 4917</option>
+                  <option value="Shree Devanagari 5043">Shree Devanagari 5043</option>
+                  <option value="Shree Devanagari 5021">Shree Devanagari 5021</option>
+                  <option value="Shree Devanagari 5052">Shree Devanagari 5052</option>
+                  <option value="Shree Devanagari 4999">Shree Devanagari 4999</option>
+                  <option value="Shree Devanagari 6032">Shree Devanagari 6032</option>
+                  <option value="Shree Devanagari 5081">Shree Devanagari 5081</option>
+                  <option value="Shree Devanagari 4978">Shree Devanagari 4978</option>
+                  <option value="Shree Devanagari 4990">Shree Devanagari 4990</option>
+                  <option value="Shree Devanagari 0706">Shree Devanagari 0706</option>
+                  <option value="Shree Devanagari 0708">Shree Devanagari 0708</option>
+                  <option value="Shree Devanagari 0713">Shree Devanagari 0713</option>
+                  <option value="Shree Devanagari 0714">Shree Devanagari 0714</option>
+                  <option value="Shree Devanagari 0721">Shree Devanagari 0721</option>
+                  <option value="Shree Devanagari 0726">Shree Devanagari 0726</option>
+                  <option value="Shree Devanagari 0997">Shree Devanagari 0997</option>
+                  <option value="Shree Devanagari 4623">Shree Devanagari 4623</option>
+                  <option value="Shree Devanagari 4636">Shree Devanagari 4636</option>
+                  <option value="Shree Devanagari 4681">Shree Devanagari 4681</option>
+                  <option value="Shree Devanagari 4901">Shree Devanagari 4901</option>
+                  <option value="Shree Devanagari 4903">Shree Devanagari 4903</option>
+                  <option value="Shree Devanagari 4912">Shree Devanagari 4912</option>
+                  <option value="Shree Devanagari 4931">Shree Devanagari 4931</option>
+                  <option value="Shree Devanagari 4942">Shree Devanagari 4942</option>
+                  <option value="Shree Devanagari 4945">Shree Devanagari 4945</option>
+                  <option value="Shree Devanagari 4954">Shree Devanagari 4954</option>
+                  <option value="Shree Devanagari 4959">Shree Devanagari 4959</option>
+                  <option value="Shree Devanagari 4985">Shree Devanagari 4985</option>
+                  <option value="Shree Devanagari 5002">Shree Devanagari 5002</option>
+                  <option value="Shree Devanagari 5004">Shree Devanagari 5004</option>
+                  <option value="Shree Devanagari 5017">Shree Devanagari 5017</option>
+                  <option value="Shree Devanagari 5049">Shree Devanagari 5049</option>
+                  <option value="Shree Devanagari 5058">Shree Devanagari 5058</option>
+                  <option value="Shree Devanagari 5059">Shree Devanagari 5059</option>
+                  <option value="Shree Devanagari 5064">Shree Devanagari 5064</option>
+                  <option value="Shree Devanagari 5068">Shree Devanagari 5068</option>
+                  <option value="Shree Devanagari 5071">Shree Devanagari 5071</option>
+                  <option value="Shree Devanagari 5093">Shree Devanagari 5093</option>
+                  <option value="Shree Devanagari 5613">Shree Devanagari 5613</option>
+                  <option value="Shree Devanagari 5623">Shree Devanagari 5623</option>
+                  <option value="Shree Devanagari 5632">Shree Devanagari 5632</option>
+                  <option value="Shree Devanagari 5664">Shree Devanagari 5664</option>
+                  <option value="Shree Devanagari 5675">Shree Devanagari 5675</option>
+                  <option value="Shree Devanagari 5693">Shree Devanagari 5693</option>
+                  <option value="Shree Devanagari 5941">Shree Devanagari 5941</option>
+                  <option value="Shree Devanagari 5991">Shree Devanagari 5991</option>
+                  <option value="Shree Devanagari 6013">Shree Devanagari 6013</option>
+                  <option value="Shree Devanagari 6033">Shree Devanagari 6033</option>
+                  <option value="Shree Devanagari 6035">Shree Devanagari 6035</option>
+                  <option value="Shree Devanagari 6036">Shree Devanagari 6036</option>
+                  <option value="Shree Devanagari 6045">Shree Devanagari 6045</option>
+                  <option value="Shree Devanagari 6049">Shree Devanagari 6049</option>
+                  <option value="Shree Devanagari 6056">Shree Devanagari 6056</option>
+                  <option value="Shree Devanagari 6061">Shree Devanagari 6061</option>
+                  <option value="Shree Devanagari 6079">Shree Devanagari 6079</option>
+                  <option value="Shree Devanagari 6081">Shree Devanagari 6081</option>
+                  <option value="Shree Dev 4934">Shree Dev 4934</option>
+                </optgroup>
+                <optgroup label="पारंपरिक व अन्य फ़ॉन्ट">
+                  <option value="Kruti Dev 010">Kruti Dev 010</option>
+                  <option value="Kruti Dev 055">Kruti Dev 055</option>
+                  <option value="Mangal">Mangal</option>
+                  <option value="Aparajita">Aparajita</option>
+                  <option value="Kokila">Kokila</option>
+                  <option value="Utsaah">Utsaah</option>
+                  <option value="Nirmala UI">Nirmala UI</option>
+                </optgroup>
+              </select>
+              <input id="inputLocalFontName" type="text" placeholder="या फ़ॉन्ट नाम लिखें..." class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold" />
+              <button id="btnApplyLocalFont" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-[11px] font-extrabold cursor-pointer">
+                लागू करें
+              </button>
+            </div>
+
+            <!-- ग्रंथ नाम के नीचे लगाने के लिए अनेक प्रकार के घुमावदार व सजावटी डिज़ाइन -->
+            <div class="pt-2 border-t border-amber-200/80 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-emerald-950">ग्रंथ नाम के नीचे अलंकरण / घुमावदार डिज़ाइन:</span>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                  <span>डिज़ाइन रंग</span>
+                  <input id="colorSwash" type="color" value="#fde047" class="w-6 h-6 rounded" />
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                <select id="selectTitleSwashStyle" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-extrabold text-emerald-950">
+                  <option value="none">कोई नहीं (बंद)</option>
+                  <option value="classicSwash" selected>१. शाही कैलीग्राफी घुमाव (Classic Swash)</option>
+                  <option value="lotusFlourish">२. कमल पुष्प व बेल (Lotus Flourish)</option>
+                  <option value="doubleSwirl">३. दोहरा शाही घुमाव (Double Royal Swirl)</option>
+                  <option value="diamondPearl">४. हीरक व मोती रेखा (Diamond & Pearl)</option>
+                  <option value="brushWave">५. कलम सुलेख लहर (Brush Wave)</option>
+                  <option value="swastikMangal">६. मंगल स्वस्तिक व बेल (Mangal Swastik)</option>
+                  <option value="peacockCurl">७. मोरपंख कलात्मक घुमाव (Peacock Curl)</option>
+                  <option value="templeArch">८. शास्त्रीय मेहराब अलंकरण (Temple Arch)</option>
+                  <option value="triratnaLine">९. त्रिरत्न व स्वर्ण रेखा (Triratna Gold Line)</option>
+                  <option value="floralVine">१०. घुमावदार लता-पल्लव (Floral Vine)</option>
+                </select>
+                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-amber-200">
+                  <label class="flex justify-between text-[10px] font-bold text-slate-700">
+                    <span>डिज़ाइन आकार (चौड़ाई)</span>
+                    <span id="lblSwashScale">100%</span>
+                  </label>
+                  <input id="rangeSwashScale" type="range" min="50" max="150" value="100" class="w-full accent-amber-600" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                <span>पुस्तक नाम आकार</span>
+                <span id="lblTitleSize">100%</span>
+              </label>
+              <input id="rangeTitleScale" type="range" min="65" max="140" value="100" class="w-full accent-emerald-800" />
+            </div>
+            <div>
+              <label class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                <span>कृतिकार आकार</span>
+                <span id="lblAuthorSize">100%</span>
+              </label>
+              <input id="rangeAuthorScale" type="range" min="70" max="140" value="100" class="w-full accent-emerald-800" />
+            </div>
+            <div>
+              <label class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                <span>प्रकाशक आकार</span>
+                <span id="lblPubSize">100%</span>
+              </label>
+              <input id="rangePubScale" type="range" min="70" max="140" value="100" class="w-full accent-emerald-800" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रिंट गुणवत्ता (A4 रिज़ॉल्यूशन)</label>
+            <select id="selectExportDpi" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-emerald-950">
+              <option value="1240">मानक A4 (1240 × 1754 px — तेज़ डाउनलोड)</option>
+              <option value="1654" selected>उच्च A4 गुणवत्ता (1654 × 2339 px — 200 DPI)</option>
+              <option value="2480">अति-उच्च प्रिंट A4 (2480 × 3508 px — 300 DPI)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- टैब २: पुस्तक सूची (१००+ पुस्तकें) -->
+      <div id="panelBulkList" class="hidden p-4 sm:p-5 space-y-3 overflow-y-auto max-h-[calc(100vh-175px)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold text-emerald-950">Excel, MS Word या कॉपी-पेस्ट से ग्रंथ सूची डालें</h3>
+            <p class="text-[11px] text-emerald-800">Excel (.xlsx/.csv), Word (.docx) फ़ाइल अपलोड करें या सीधे कॉपी-पेस्ट करें।</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-extrabold shadow">
+              Excel / Word फ़ाइल चुनें
+              <input id="importExcelWordInput" type="file" accept=".xlsx,.xls,.csv,.docx,.txt" class="hidden" />
+            </label>
+            <button id="btnOpenBulkAddModal" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-extrabold shadow cursor-pointer">
+              + कॉपी-पेस्ट से सूची डालें
+            </button>
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
+              बल्क कवर फ़ोटो
+              <input id="bulkCoversInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Excel / MS Word / कॉपी-पेस्ट से एक साथ नाम डालने का बॉक्स -->
+        <div id="bulkAddBox" class="bg-amber-50 border border-amber-300 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">Excel / Word से सीधे कॉपी-पेस्ट करें या फ़ाइल चुनें</h4>
+            <div class="flex items-center gap-2">
+              <button id="btnDownloadSampleExcel" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 hover:bg-amber-100 text-amber-950 text-[11px] font-extrabold cursor-pointer">
+                नमूना Excel डाउनलोड
+              </button>
+              <button id="btnCloseBulkAddModal" type="button" class="text-xs font-bold text-rose-700 hover:underline cursor-pointer">छिपाएँ ✕</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-amber-900">
+            Excel या Word की टेबल से सीधे कॉपी करके नीचे पेस्ट करें, या हर लाइन में <b>ग्रंथ का नाम | कृतिकार/अधिकार | प्रकाशक</b> लिखें (अकेला ग्रंथ नाम लिखने पर भी अपने-आप आ जाएगा)।
+          </p>
+          <textarea id="bulkNewBooksTextarea" rows="5" placeholder="यहाँ Excel या MS Word से कॉपी किए गए नाम पेस्ट करें...&#10;उदाहरण:&#10;समयसार | आचार्य कुन्दकुन्द स्वामी&#10;तत्त्वार्थसूत्र | आचार्य उमास्वामी&#10;भक्तामर स्तोत्र | आचार्य मानतुंग स्वामी" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-800">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="importListMode" value="replace" checked class="accent-emerald-800" />
+                <span>नई सूची बनाएँ (पुरानी हटाएँ — डिफ़ॉल्ट)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="importListMode" value="append" class="accent-emerald-800" />
+                <span>पुरानी सूची के नीचे जोड़ें</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="inputBlankSlotsCount" type="number" min="1" max="500" value="25" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold" />
+              <button id="btnAddBlankSlots" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-400 hover:bg-amber-100 text-amber-950 text-[11px] font-extrabold cursor-pointer">
+                + खाली स्लॉट
+              </button>
+              <button id="btnConfirmBulkAddBooks" type="button" class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 text-xs font-extrabold shadow cursor-pointer">
+                सभी नाम लागू करें
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <input id="searchBooksInput" type="text" placeholder="पुस्तक क्रमांक या नाम से खोजें..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+              <tr>
+                <th class="p-2.5 w-12">क्र.</th>
+                <th class="p-2.5">पुस्तक का नाम व कृतिकार</th>
+                <th class="p-2.5 w-24 text-center">कवर व पोस्टर</th>
+                <th class="p-2.5 w-24 text-center">चुनें</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- दायाँ लाइव A4 पोस्टर प्रीव्यू -->
+    <section class="lg:col-span-6 flex flex-col items-center">
+      <div class="w-full max-w-[540px] bg-slate-900 p-3 sm:p-4 rounded-2xl shadow-xl border border-slate-700">
+        <div class="flex items-center justify-between text-xs text-slate-300 mb-2.5 px-1">
+          <span class="font-bold text-amber-300">लाइव A4 पोस्टर प्रीव्यू (210 × 297 मिमी)</span>
+          <span id="previewMetaText">ग्रंथ क्रमांक: 1</span>
+        </div>
+        <canvas id="posterPreviewCanvas" width="1240" height="1754"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const FALLBACK_LOGO1_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect x="14" y="14" width="212" height="212" rx="36" fill="#fefce8" stroke="#d97706" stroke-width="8" stroke-dasharray="16 10"/><path d="M120 72v64M92 100l28-28 28 28" stroke="#b45309" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="120" y="176" text-anchor="middle" font-size="28" font-weight="900" fill="#78350f">लोगो 1</text></svg>`;
+      const FALLBACK_LOGO2_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect x="14" y="14" width="212" height="212" rx="36" fill="#ecfdf5" stroke="#059669" stroke-width="8" stroke-dasharray="16 10"/><path d="M120 72v64M92 100l28-28 28 28" stroke="#047857" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="120" y="176" text-anchor="middle" font-size="28" font-weight="900" fill="#065f46">लोगो 2</text></svg>`;
+
+      const DEFAULT_PUBLISHER = "प्रकाशक\nज्ञानकुटी साहित्य केन्द्र ज्ञानकुटी\nसिद्ध नगर, पुरवा नागपुर रोड,\nजबलपुर (मध्यप्रदेश)";
+
+      const DEFAULT_COLORS = {
+        titleColor: "#fde047",
+        authorColor: "#22d3ee",
+        pubColor: "#d9f99d",
+        strokeColor: "#03110c",
+        bgMainColor: "#07281e",
+        ornamentColor: "#b5c965"
+      };
+
+      const COLOR_THEMES = {
+        emerald: { titleColor: "#fde047", authorColor: "#22d3ee", pubColor: "#d9f99d", strokeColor: "#03110c", bgMainColor: "#07281e", ornamentColor: "#b5c965" },
+        maroon: { titleColor: "#fde047", authorColor: "#fef08a", pubColor: "#fed7aa", strokeColor: "#1f0404", bgMainColor: "#4a0810", ornamentColor: "#f59e0b" },
+        royalBlue: { titleColor: "#fde047", authorColor: "#7dd3fc", pubColor: "#e0f2fe", strokeColor: "#030b21", bgMainColor: "#0c2357", ornamentColor: "#fbbf24" },
+        saffron: { titleColor: "#991b1b", authorColor: "#1e3a8a", pubColor: "#78350f", strokeColor: "#fffbeb", bgMainColor: "#fef3c7", ornamentColor: "#b45309" },
+        purple: { titleColor: "#fde047", authorColor: "#f5d0fe", pubColor: "#fef08a", strokeColor: "#140424", bgMainColor: "#330d57", ornamentColor: "#eab308" }
+      };
+
+      const RAW_BOOKS = [
+        { id: 1, title: "5000 प्रश्नोत्तर", author: "कृतिकार\nब्रह्मचारीश्री विनोद जी" },
+        { id: 2, title: "अकलंक स्तोत्र", author: "कृतिकार\nभट्टारक अकलंकदेव" },
+        { id: 3, title: "अष्टपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 4, title: "आत्मानुशासन", author: "कृतिकार\nआचार्य गुणभद्र स्वामी" },
+        { id: 5, title: "आदिपुराण (भाग १)", author: "कृतिकार\nआचार्य जिनसेन स्वामी" },
+        { id: 6, title: "आदिपुराण (भाग २)", author: "कृतिकार\nआचार्य जिनसेन स्वामी" },
+        { id: 7, title: "आप्तमीमांसा", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 8, title: "इष्टोपदेश", author: "कृतिकार\nआचार्य पूज्यपाद स्वामी" },
+        { id: 9, title: "उत्तरपुराण", author: "कृतिकार\nआचार्य गुणभद्र स्वामी" },
+        { id: 10, title: "कार्तिकेयानुप्रेक्षा", author: "कृतिकार\nस्वामी कार्तिकेय" },
+        { id: 11, title: "गोम्मटसार जीवकाण्ड", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 12, title: "गोम्मटसार कर्मकाण्ड", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 13, title: "चर्चाशतक", author: "कृतिकार\nपण्डित आशाधर जी" },
+        { id: 14, title: "सरल ज्योतिष", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" },
+        { id: 15, title: "तत्त्वार्थसूत्र", author: "कृतिकार\nआचार्य उमास्वामी" },
+        { id: 16, title: "तत्त्वार्थवार्तिक", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 17, title: "तत्त्वार्थश्लोकवार्तिक", author: "कृतिकार\nआचार्य विद्यानन्दि स्वामी" },
+        { id: 18, title: "त्रिलोकसार", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 19, title: "द्रव्यसंग्रह", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 20, title: "धवला टीका (पुस्तक १)", author: "कृतिकार\nआचार्य वीरसेन स्वामी" },
+        { id: 21, title: "नियमसार", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 22, title: "न्यायदीपिका", author: "कृतिकार\nअभिनव धर्मभूषण यति" },
+        { id: 23, title: "पंचास्तिकाय संग्रह", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 24, title: "पद्मपुराण", author: "कृतिकार\nआचार्य रविषेण स्वामी" },
+        { id: 25, title: "परीक्षामुखसूत्र", author: "कृतिकार\nआचार्य माणिक्यनन्दि" },
+        { id: 26, title: "पुरुषार्थसिद्ध्युपाय", author: "कृतिकार\nआचार्य अमृतचन्द्र स्वामी" },
+        { id: 27, title: "प्रवचनसार", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 28, title: "भक्तामर स्तोत्र", author: "कृतिकार\nआचार्य मानतुंग स्वामी" },
+        { id: 29, title: "मूलाचार", author: "कृतिकार\nआचार्य वट्टकेर स्वामी" },
+        { id: 30, title: "रत्नकरण्ड श्रावकाचार", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 31, title: "समयसार", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 32, title: "सर्वार्थसिद्धि", author: "कृतिकार\nआचार्य पूज्यपाद स्वामी" },
+        { id: 33, title: "समाधितंत्र", author: "कृतिकार\nआचार्य पूज्यपाद स्वामी" },
+        { id: 34, title: "सागार धर्मामृत", author: "कृतिकार\nपण्डित आशाधर जी" },
+        { id: 35, title: "अनगार धर्मामृत", author: "कृतिकार\nपण्डित आशाधर जी" },
+        { id: 36, title: "हरिवंशपुराण", author: "कृतिकार\nआचार्य जिनसेन स्वामी" },
+        { id: 37, title: "क्षपणसार", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 38, title: "लब्धिसार", author: "कृतिकार\nआचार्य नेमिचन्द्र सिद्धान्तचक्रवर्ती" },
+        { id: 39, title: "जम्बूद्वीपपण्णत्तिसंगहो", author: "कृतिकार\nआचार्य पद्मनन्दि" },
+        { id: 40, title: "तिलोयपण्णत्ती", author: "कृतिकार\nआचार्य यतिवृषभ" },
+        { id: 41, title: "बारस अणुवेक्खा", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 42, title: "दर्शनपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 43, title: "सूत्रपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 44, title: "चारित्रपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 45, title: "बोधपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 46, title: "भावपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 47, title: "मोक्षपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 48, title: "लिंगपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 49, title: "शीलपाहुड", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 50, title: "रयणसार", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 51, title: "द्वादशानुप्रेक्षा", author: "कृतिकार\nआचार्य कुन्दकुन्द स्वामी" },
+        { id: 52, title: "कल्याणमन्दिर स्तोत्र", author: "कृतिकार\nआचार्य कुमुदचन्द्र" },
+        { id: 53, title: "एकीभाव स्तोत्र", author: "कृतिकार\nआचार्य वादिराज" },
+        { id: 54, title: "विषापहार स्तोत्र", author: "कृतिकार\nआचार्य धनंजय" },
+        { id: 55, title: "स्वयम्भू स्तोत्र", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 56, title: "युक्त्यनुशासन", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 57, title: "स्तुतिविद्या", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 58, title: "जिनशतक", author: "कृतिकार\nआचार्य समन्तभद्र स्वामी" },
+        { id: 59, title: "आलापपद्धति", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 60, title: "नयचक्र", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 61, title: "दर्शनसार", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 62, title: "भावसंग्रह", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 63, title: "आराधनासार", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 64, title: "तत्त्वसार", author: "कृतिकार\nआचार्य देवसेन स्वामी" },
+        { id: 65, title: "भगवती आराधना", author: "कृतिकार\nआचार्य शिवकोटि" },
+        { id: 66, title: "वसुणन्दि श्रावकाचार", author: "कृतिकार\nआचार्य वसुनन्दि" },
+        { id: 67, title: "अमितगति श्रावकाचार", author: "कृतिकार\nआचार्य अमितगति" },
+        { id: 68, title: "सुभाषितरत्नसन्दोह", author: "कृतिकार\nआचार्य अमितगति" },
+        { id: 69, title: "धर्मपरीक्षा", author: "कृतिकार\nआचार्य अमितगति" },
+        { id: 70, title: "सामायिक पाठ", author: "कृतिकार\nआचार्य अमितगति" },
+        { id: 71, title: "पद्मनन्दि पंचविंशतिका", author: "कृतिकार\nआचार्य पद्मनन्दि" },
+        { id: 72, title: "पाण्डवपुराण", author: "कृतिकार\nआचार्य शुभचन्द्र" },
+        { id: 73, title: "ज्ञानार्णव", author: "कृतिकार\nआचार्य शुभचन्द्र" },
+        { id: 74, title: "प्रमेयकमलमार्तण्ड", author: "कृतिकार\nआचार्य प्रभाचन्द्र" },
+        { id: 75, title: "न्यायकुमुदचन्द्र", author: "कृतिकार\nआचार्य प्रभाचन्द्र" },
+        { id: 76, title: "अष्टसहस्री", author: "कृतिकार\nआचार्य विद्यानन्दि स्वामी" },
+        { id: 77, title: "आप्तपरीक्षा", author: "कृतिकार\nआचार्य विद्यानन्दि स्वामी" },
+        { id: 78, title: "प्रमाणपरीक्षा", author: "कृतिकार\nआचार्य विद्यानन्दि स्वामी" },
+        { id: 79, title: "सत्यशासनपरीक्षा", author: "कृतिकार\nआचार्य विद्यानन्दि स्वामी" },
+        { id: 80, title: "लघीयस्त्रय", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 81, title: "न्यायविनिश्चय", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 82, title: "प्रमाणसंग्रह", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 83, title: "सिद्धिविनिश्चय", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 84, title: "राजवार्तिक", author: "कृतिकार\nआचार्य अकलंकदेव" },
+        { id: 85, title: "षट्खण्डागम (पुस्तक १)", author: "कृतिकार\nआचार्य पुष्पदन्त व भूतबलि" },
+        { id: 86, title: "कषायपाहुड", author: "कृतिकार\nआचार्य गुणधर स्वामी" },
+        { id: 87, title: "जयधवला टीका", author: "कृतिकार\nआचार्य वीरसेन व जिनसेन स्वामी" },
+        { id: 88, title: "महाधवला टीका", author: "कृतिकार\nआचार्य वीरसेन स्वामी" },
+        { id: 89, title: "समयसार कलश", author: "कृतिकार\nआचार्य अमृतचन्द्र स्वामी" },
+        { id: 90, title: "तत्त्वदीपिका टीका", author: "कृतिकार\nआचार्य अमृतचन्द्र स्वामी" },
+        { id: 91, title: "नाट्यसमयसार", author: "कृतिकार\nपण्डित बनारसीदास जी" },
+        { id: 92, title: "अर्धकथानक", author: "कृतिकार\nपण्डित बनारसीदास जी" },
+        { id: 93, title: "मोक्षमार्ग प्रकाशक", author: "कृतिकार\nपण्डित टोडरमल जी" },
+        { id: 94, title: "रहस्यपूर्ण चिट्ठी", author: "कृतिकार\nपण्डित टोडरमल जी" },
+        { id: 95, title: "छहढाला", author: "कृतिकार\nपण्डित दौलतराम जी" },
+        { id: 96, title: "जैन सिद्धांत प्रवेशिका", author: "कृतिकार\nपण्डित गोपालदास जी बरैया" },
+        { id: 97, title: "बालबोध पाठमाला (भाग १-३)", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" },
+        { id: 98, title: "वीतराग विज्ञान पाठमाला", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" },
+        { id: 99, title: "जैन पूजाञ्जलि", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" },
+        { id: 100, title: "णमोकार महामंत्र महिमा", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" },
+        { id: 101, title: "तीर्थंकर चरित्र दर्शन", author: "संपादक\nज्ञानकुटी साहित्य केन्द्र" }
+      ];
+
+      const customBgImage = new Image();
+      const folderBgLibrary = [];
+      const loadedHandleCache = new Map();
+      let folderGalleryPage = 0;
+      const FOLDER_PAGE_SIZE = 18;
+
+      const state = {
+        selectedIndex: 0,
+        selectedLogoIndex: 0,
+        titleFont: "Rozha One",
+        bodyFont: "Noto Sans Devanagari",
+        titleScale: 100,
+        authorScale: 100,
+        pubScale: 100,
+        titleEffect: "outline",
+        bodyEffect: "outline",
+        effectThickness: 50,
+        effectColor: "#03110c",
+        titleCurve: 0,
+        titleSwashStyle: "classicSwash",
+        swashScale: 100,
+        swashColor: "#fde047",
+        useCustomBg: false,
+        ...DEFAULT_COLORS,
+        logos: [],
+        books: RAW_BOOKS.map((b) => ({
+          ...b,
+          publisher: DEFAULT_PUBLISHER,
+          coverImg: null,
+          customBgImg: null,
+          folderBgIndex: -1
+        }))
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add("hidden"), 3400);
+      }
+
+      function shadeHexColor(hex, percent) {
+        if (!hex || !hex.startsWith("#")) return hex || "#07281e";
+        let clean = hex.slice(1);
+        if (clean.length === 3) clean = clean.split("").map((c) => c + c).join("");
+        const num = parseInt(clean, 16);
+        if (Number.isNaN(num)) return hex;
+        const amt = Math.round(2.55 * percent);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amt));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amt));
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      }
+
+      function createLogoItem(idx, src, xPct, yPct, sizePct, visible = true, isPlaceholder = false) {
+        const img = new Image();
+        img.onload = () => renderCurrentPoster();
+        img.src = src;
+        return {
+          id: idx + 1,
+          name: `लोगो ${idx + 1}`,
+          src,
+          img,
+          xPct,
+          yPct,
+          sizePct,
+          visible,
+          isPlaceholder
+        };
+      }
+
+      function saveLogosToStorage() {
+        try {
+          const serializable = state.logos.map((l) => ({
+            src: l.src,
+            xPct: l.xPct,
+            yPct: l.yPct,
+            sizePct: l.sizePct,
+            visible: l.visible,
+            isPlaceholder: !!l.isPlaceholder
+          }));
+          localStorage.setItem("jain_poster_multi_logos_v2", JSON.stringify(serializable));
+        } catch (err) {}
+      }
+
+      function syncActiveLogoControlsUI() {
+        const logo = state.logos[state.selectedLogoIndex];
+        const box = document.getElementById("activeLogoControlsBox");
+        if (!logo || !box) return;
+        document.getElementById("activeLogoLabel").textContent = `चयनित: ${logo.name}`;
+        document.getElementById("rangeLogoX").value = logo.xPct;
+        document.getElementById("lblLogoX").textContent = `${Math.round(logo.xPct)}%`;
+        document.getElementById("rangeLogoY").value = logo.yPct;
+        document.getElementById("lblLogoY").textContent = `${Math.round(logo.yPct)}%`;
+        document.getElementById("rangeLogoSize").value = logo.sizePct;
+        document.getElementById("lblLogoSize").textContent = `${Math.round(logo.sizePct)}%`;
+      }
+
+      function renderLogosManagerUI() {
+        const listEl = document.getElementById("logosManagerList");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        state.logos.forEach((logo, idx) => {
+          logo.id = idx + 1;
+          logo.name = `लोगो ${idx + 1}`;
+          const isSelected = idx === state.selectedLogoIndex;
+          const card = document.createElement("div");
+          card.className = `p-2.5 rounded-xl border transition cursor-pointer flex items-center gap-2.5 ${
+            isSelected ? "bg-emerald-50 border-emerald-700 ring-2 ring-emerald-500/40" : "bg-white border-amber-200 hover:border-amber-400"
+          }`;
+          card.innerHTML = `
+            <img src="${logo.src}" alt="${logo.name}" class="w-11 h-11 rounded-lg object-contain bg-slate-100 border border-slate-200 p-1 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-emerald-950 truncate">${logo.name}</span>
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600 cursor-pointer" onclick="event.stopPropagation()">
+                  <input type="checkbox" data-vis-idx="${idx}" ${logo.visible ? "checked" : ""} class="chkLogoVis accent-emerald-800" />
+                  <span>दिखाएँ</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-1.5 mt-1.5" onclick="event.stopPropagation()">
+                <label class="cursor-pointer px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[10px] font-extrabold">
+                  फ़ोटो बदलें
+                  <input type="file" accept="image/*" data-file-idx="${idx}" class="inpLogoFile hidden" />
+                </label>
+                ${state.logos.length > 1 ? `<button type="button" data-del-logo="${idx}" class="btnDelLogo px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold cursor-pointer">हटाएँ</button>` : ""}
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            state.selectedLogoIndex = idx;
+            renderLogosManagerUI();
+            syncActiveLogoControlsUI();
+          });
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll(".chkLogoVis").forEach((chk) => {
+          chk.addEventListener("change", (e) => {
+            const i = Number(e.target.getAttribute("data-vis-idx"));
+            state.logos[i].visible = e.target.checked;
+            saveLogosToStorage();
+            renderCurrentPoster();
+          });
+        });
+
+        listEl.querySelectorAll(".inpLogoFile").forEach((inp) => {
+          inp.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const i = Number(e.target.getAttribute("data-file-idx"));
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const dataUrl = ev.target.result;
+              state.logos[i].src = dataUrl;
+              state.logos[i].isPlaceholder = false;
+              state.logos[i].visible = true;
+              state.logos[i].img.onload = () => renderCurrentPoster();
+              state.logos[i].img.src = dataUrl;
+              state.selectedLogoIndex = i;
+              saveLogosToStorage();
+              renderLogosManagerUI();
+              syncActiveLogoControlsUI();
+              showToast(`${state.logos[i].name} का नया फ़ोटो स्थायी रूप से सेट हो गया!`);
+            };
+            reader.readAsDataURL(file);
+            e.target.value = "";
+          });
+        });
+
+        listEl.querySelectorAll(".btnDelLogo").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-del-logo"));
+            state.logos.splice(i, 1);
+            if (state.selectedLogoIndex >= state.logos.length) {
+              state.selectedLogoIndex = Math.max(0, state.logos.length - 1);
+            }
+            saveLogosToStorage();
+            renderLogosManagerUI();
+            syncActiveLogoControlsUI();
+            renderCurrentPoster();
+          });
+        });
+      }
+
+      function initPermanentLogos() {
+        let restored = false;
+        try {
+          const savedLogos = localStorage.getItem("jain_poster_multi_logos_v2");
+          if (savedLogos) {
+            const parsed = JSON.parse(savedLogos);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              state.logos = parsed.map((item, idx) =>
+                createLogoItem(idx, item.src, item.xPct ?? 14, item.yPct ?? 11, item.sizePct ?? 19, item.visible !== false, !!item.isPlaceholder)
+              );
+              restored = true;
+            }
+          }
+        } catch (err) {}
+
+        if (!restored) {
+          const def1 = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FALLBACK_LOGO1_SVG);
+          const def2 = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FALLBACK_LOGO2_SVG);
+          state.logos = [
+            createLogoItem(0, def1, 14, 11, 19, true, true),
+            createLogoItem(1, def2, 86, 11, 19, true, true)
+          ];
+        }
+
+        try {
+          const savedBg = localStorage.getItem("jain_poster_exact_bg_design");
+          if (savedBg) {
+            customBgImage.onload = () => {
+              state.useCustomBg = true;
+              const badge = document.getElementById("bgStatusBadge");
+              if (badge) badge.textContent = "सभी पर एक डिज़ाइन सक्रिय";
+              renderCurrentPoster();
+            };
+            customBgImage.src = savedBg;
+          }
+        } catch (err) {}
+
+        renderLogosManagerUI();
+        syncActiveLogoControlsUI();
+      }
+
+      function wrapTextLines(ctx, text, maxWidth) {
+        const paragraphs = String(text || "").split(/\r?\n/);
+        const lines = [];
+        paragraphs.forEach((para) => {
+          const trimmed = para.trim();
+          if (!trimmed) return;
+          const words = trimmed.split(/\s+/);
+          let current = words[0];
+          for (let i = 1; i < words.length; i++) {
+            const candidate = current + " " + words[i];
+            if (ctx.measureText(candidate).width <= maxWidth) {
+              current = candidate;
+            } else {
+              lines.push(current);
+              current = words[i];
+            }
+          }
+          lines.push(current);
+        });
+        return lines;
+      }
+
+      function drawCornerOrnament(ctx, size) {
+        const col = state.ornamentColor || "#b5c965";
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = Math.max(2, size * 0.028);
+
+        ctx.beginPath();
+        ctx.moveTo(0, size);
+        ctx.lineTo(0, size * 0.28);
+        ctx.quadraticCurveTo(0, 0, size * 0.28, 0);
+        ctx.lineTo(size, 0);
+        ctx.stroke();
+
+        ctx.lineWidth = Math.max(1.5, size * 0.016);
+        ctx.beginPath();
+        ctx.moveTo(size * 0.11, size * 0.85);
+        ctx.lineTo(size * 0.11, size * 0.34);
+        ctx.quadraticCurveTo(size * 0.11, size * 0.11, size * 0.34, size * 0.11);
+        ctx.lineTo(size * 0.85, size * 0.11);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(size * 0.24, size * 0.24, size * 0.065, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(size * 0.24, size * 0.24, size * 0.025, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCenterDividerOrnament(ctx, cx, cy, width) {
+        const col = state.ornamentColor || "#b5c965";
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = Math.max(2, width * 0.011);
+
+        ctx.beginPath();
+        ctx.moveTo(-width * 0.5, 0);
+        ctx.quadraticCurveTo(-width * 0.25, -width * 0.06, -width * 0.08, 0);
+        ctx.moveTo(width * 0.5, 0);
+        ctx.quadraticCurveTo(width * 0.25, -width * 0.06, width * 0.08, 0);
+        ctx.stroke();
+
+        const r = width * 0.042;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r, 0);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawTitleOrnamentUnderneath(ctx, style, cx, y, lineWidth, scale, color, strokeColor) {
+        const w = lineWidth * ((state.swashScale || 100) / 100);
+        const half = w * 0.5;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (strokeColor) {
+          ctx.shadowColor = strokeColor;
+          ctx.shadowBlur = 4 * scale;
+        }
+
+        if (style === "classicSwash") {
+          ctx.lineWidth = Math.max(3, 5.5 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 12 * scale);
+          ctx.bezierCurveTo(cx - half * 0.45, y + 34 * scale, cx + half * 0.45, y - 4 * scale, cx + half, y + 14 * scale);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + half - 8 * scale, y + 20 * scale, 8 * scale, -Math.PI * 0.5, Math.PI * 1.1);
+          ctx.stroke();
+          ctx.restore();
+          return Math.round(38 * scale);
+        }
+
+        if (style === "lotusFlourish") {
+          ctx.lineWidth = Math.max(2.5, 4 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 18 * scale);
+          ctx.quadraticCurveTo(cx - half * 0.4, y + 6 * scale, cx - 26 * scale, y + 18 * scale);
+          ctx.moveTo(cx + half, y + 18 * scale);
+          ctx.quadraticCurveTo(cx + half * 0.4, y + 6 * scale, cx + 26 * scale, y + 18 * scale);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx, y + 16 * scale, 7 * scale, 14 * scale, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx - 12 * scale, y + 19 * scale, 5 * scale, 11 * scale, -0.45, 0, Math.PI * 2);
+          ctx.ellipse(cx + 12 * scale, y + 19 * scale, 5 * scale, 11 * scale, 0.45, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return Math.round(42 * scale);
+        }
+
+        if (style === "doubleSwirl") {
+          ctx.lineWidth = Math.max(2.5, 4.5 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 14 * scale);
+          ctx.quadraticCurveTo(cx, y + 32 * scale, cx + half, y + 14 * scale);
+          ctx.moveTo(cx - half * 0.72, y + 24 * scale);
+          ctx.quadraticCurveTo(cx, y + 38 * scale, cx + half * 0.72, y + 24 * scale);
+          ctx.stroke();
+          ctx.restore();
+          return Math.round(44 * scale);
+        }
+
+        if (style === "diamondPearl") {
+          ctx.lineWidth = Math.max(2, 3.5 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 16 * scale);
+          ctx.lineTo(cx - 22 * scale, y + 16 * scale);
+          ctx.moveTo(cx + 22 * scale, y + 16 * scale);
+          ctx.lineTo(cx + half, y + 16 * scale);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx, y + 6 * scale);
+          ctx.lineTo(cx + 12 * scale, y + 16 * scale);
+          ctx.lineTo(cx, y + 26 * scale);
+          ctx.lineTo(cx - 12 * scale, y + 16 * scale);
+          ctx.closePath();
+          ctx.fill();
+          [-34, 34].forEach((dx) => {
+            ctx.beginPath();
+            ctx.arc(cx + dx * scale, y + 16 * scale, 4 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+          return Math.round(36 * scale);
+        }
+
+        if (style === "brushWave") {
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 16 * scale);
+          ctx.quadraticCurveTo(cx, y + 6 * scale, cx + half, y + 16 * scale);
+          ctx.quadraticCurveTo(cx, y + 24 * scale, cx - half, y + 16 * scale);
+          ctx.fill();
+          ctx.restore();
+          return Math.round(34 * scale);
+        }
+
+        if (style === "swastikMangal") {
+          ctx.lineWidth = Math.max(2.5, 4 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 20 * scale);
+          ctx.lineTo(cx - 28 * scale, y + 20 * scale);
+          ctx.moveTo(cx + 28 * scale, y + 20 * scale);
+          ctx.lineTo(cx + half, y + 20 * scale);
+          ctx.stroke();
+          const s = 11 * scale;
+          const sy = y + 20 * scale;
+          ctx.beginPath();
+          ctx.moveTo(cx - s, sy); ctx.lineTo(cx + s, sy);
+          ctx.moveTo(cx, sy - s); ctx.lineTo(cx, sy + s);
+          ctx.moveTo(cx, sy - s); ctx.lineTo(cx + s, sy - s);
+          ctx.moveTo(cx + s, sy); ctx.lineTo(cx + s, sy + s);
+          ctx.moveTo(cx, sy + s); ctx.lineTo(cx - s, sy + s);
+          ctx.moveTo(cx - s, sy); ctx.lineTo(cx - s, sy - s);
+          ctx.stroke();
+          ctx.restore();
+          return Math.round(42 * scale);
+        }
+
+        if (style === "peacockCurl") {
+          ctx.lineWidth = Math.max(2.5, 4.5 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 22 * scale);
+          ctx.bezierCurveTo(cx - half * 0.3, y + 4 * scale, cx + half * 0.3, y + 34 * scale, cx + half, y + 12 * scale);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx - half + 10 * scale, y + 16 * scale, 7 * scale, 0, Math.PI * 1.6);
+          ctx.stroke();
+          ctx.restore();
+          return Math.round(40 * scale);
+        }
+
+        if (style === "templeArch") {
+          ctx.lineWidth = Math.max(2.5, 4 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 22 * scale);
+          ctx.quadraticCurveTo(cx - half * 0.5, y + 22 * scale, cx - 24 * scale, y + 10 * scale);
+          ctx.quadraticCurveTo(cx, y + 2 * scale, cx + 24 * scale, y + 10 * scale);
+          ctx.quadraticCurveTo(cx + half * 0.5, y + 22 * scale, cx + half, y + 22 * scale);
+          ctx.stroke();
+          ctx.restore();
+          return Math.round(36 * scale);
+        }
+
+        if (style === "triratnaLine") {
+          ctx.lineWidth = Math.max(2.5, 4 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx - half, y + 16 * scale);
+          ctx.lineTo(cx - 32 * scale, y + 16 * scale);
+          ctx.moveTo(cx + 32 * scale, y + 16 * scale);
+          ctx.lineTo(cx + half, y + 16 * scale);
+          ctx.stroke();
+          [-16, 0, 16].forEach((dx, idx) => {
+            ctx.beginPath();
+            ctx.arc(cx + dx * scale, y + 16 * scale, (idx === 1 ? 6.5 : 4.5) * scale, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+          return Math.round(36 * scale);
+        }
+
+        ctx.lineWidth = Math.max(2.5, 4 * scale);
+        ctx.beginPath();
+        ctx.moveTo(cx - half, y + 16 * scale);
+        ctx.bezierCurveTo(cx - half * 0.5, y + 28 * scale, cx - half * 0.2, y + 6 * scale, cx, y + 16 * scale);
+        ctx.bezierCurveTo(cx + half * 0.2, y + 26 * scale, cx + half * 0.5, y + 4 * scale, cx + half, y + 16 * scale);
+        ctx.stroke();
+        ctx.restore();
+        return Math.round(38 * scale);
+      }
+
+      function syncColorInputsUI() {
+        document.getElementById("colorTitleText").value = state.titleColor;
+        document.getElementById("colorAuthorText").value = state.authorColor;
+        document.getElementById("colorPubText").value = state.pubColor;
+        document.getElementById("colorTextStroke").value = state.strokeColor;
+        document.getElementById("colorBgMain").value = state.bgMainColor;
+        document.getElementById("colorOrnament").value = state.ornamentColor;
+        document.getElementById("colorEffectCustom").value = state.effectColor;
+      }
+
+      function drawStyledTextLine(ctx, text, cx, y, fontSize, scale, mainColor, strokeColor, effectType, intensityPct, fxColor) {
+        const k = Math.max(0.2, (intensityPct || 50) / 50);
+        const effCol = fxColor || strokeColor || "#03110c";
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+
+        if (effectType === "none") {
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "drop") {
+          ctx.save();
+          ctx.shadowColor = effCol;
+          ctx.shadowBlur = Math.round(14 * scale * k);
+          ctx.shadowOffsetX = Math.round(8 * scale * k);
+          ctx.shadowOffsetY = Math.round(10 * scale * k);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+          ctx.restore();
+        } else if (effectType === "lift") {
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.85)";
+          ctx.shadowBlur = Math.round(28 * scale * k);
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = Math.round(14 * scale * k);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+          ctx.restore();
+        } else if (effectType === "glow") {
+          ctx.save();
+          ctx.shadowColor = fxColor && fxColor !== "#03110c" ? fxColor : mainColor;
+          ctx.shadowBlur = Math.round(26 * scale * k);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+          ctx.fillText(text, cx, y);
+          ctx.restore();
+        } else if (effectType === "neon") {
+          const neonGlow = fxColor && fxColor !== "#03110c" ? fxColor : mainColor;
+          ctx.save();
+          ctx.shadowColor = neonGlow;
+          ctx.shadowBlur = Math.round(32 * scale * k);
+          ctx.lineWidth = Math.max(3, Math.round(6 * scale * k));
+          ctx.strokeStyle = neonGlow;
+          ctx.strokeText(text, cx, y);
+          ctx.shadowBlur = Math.round(14 * scale * k);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(text, cx, y);
+          ctx.restore();
+        } else if (effectType === "echo") {
+          const stepX = Math.round(6 * scale * k);
+          const stepY = Math.round(6 * scale * k);
+          ctx.save();
+          ctx.globalAlpha = 0.32;
+          ctx.fillStyle = effCol;
+          ctx.fillText(text, cx + stepX * 2, y + stepY * 2);
+          ctx.globalAlpha = 0.62;
+          ctx.fillText(text, cx + stepX, y + stepY);
+          ctx.restore();
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "hollow") {
+          ctx.lineWidth = Math.max(3, Math.round(6 * scale * k));
+          ctx.strokeStyle = mainColor;
+          ctx.strokeText(text, cx, y);
+        } else if (effectType === "splice") {
+          const off = Math.round(6 * scale * k);
+          ctx.fillStyle = effCol;
+          ctx.fillText(text, cx + off, y + off);
+          ctx.lineWidth = Math.max(3, Math.round(5.5 * scale * k));
+          ctx.strokeStyle = mainColor;
+          ctx.strokeText(text, cx, y);
+        } else if (effectType === "background") {
+          const metrics = ctx.measureText(text);
+          const padH = Math.round(24 * scale);
+          const padV = Math.round(8 * scale);
+          const bw = metrics.width + padH * 2;
+          const bh = fontSize * 1.12 + padV;
+          const bx = cx - bw * 0.5;
+          const by = y - padV * 0.45;
+          const rad = Math.round(18 * scale);
+          ctx.save();
+          ctx.fillStyle = effCol;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, rad);
+          ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "glitch") {
+          const off = Math.round(6 * scale * k);
+          ctx.fillStyle = "#06b6d4";
+          ctx.fillText(text, cx - off, y);
+          ctx.fillStyle = "#f43f5e";
+          ctx.fillText(text, cx + off, y);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "retro70s" || effectType === "screenprint") {
+          const layers = Math.max(4, Math.round(8 * k));
+          const step = Math.max(1.2, 1.8 * scale);
+          for (let i = layers; i >= 1; i--) {
+            ctx.fillStyle = i > layers * 0.5 ? shadeHexColor(effCol, 22) : effCol;
+            ctx.fillText(text, cx + i * step, y + i * step);
+          }
+          if (effectType === "screenprint") {
+            ctx.lineWidth = Math.max(2, Math.round(4 * scale));
+            ctx.strokeStyle = effCol;
+            ctx.strokeText(text, cx, y);
+          }
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "bubble" || effectType === "graffiti") {
+          if (effectType === "graffiti") {
+            ctx.fillStyle = effCol;
+            ctx.fillText(text, cx + Math.round(6 * scale * k), y + Math.round(8 * scale * k));
+          }
+          ctx.lineWidth = Math.max(6, Math.round(16 * scale * k));
+          ctx.strokeStyle = effCol;
+          ctx.strokeText(text, cx, y);
+          ctx.lineWidth = Math.max(3, Math.round(7 * scale * k));
+          ctx.strokeStyle = shadeHexColor(mainColor, 28);
+          ctx.strokeText(text, cx, y);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "gold3d") {
+          const layers = Math.max(3, Math.round(6 * k));
+          for (let i = layers; i >= 1; i--) {
+            ctx.fillStyle = "#78350f";
+            ctx.fillText(text, cx, y + i * 1.8 * scale);
+          }
+          const g = ctx.createLinearGradient(cx, y, cx, y + fontSize);
+          g.addColorStop(0, "#fef9c3");
+          g.addColorStop(0.35, "#facc15");
+          g.addColorStop(0.7, "#ca8a04");
+          g.addColorStop(1, "#fef08a");
+          ctx.lineWidth = Math.max(3, Math.round(6 * scale));
+          ctx.strokeStyle = effCol;
+          ctx.strokeText(text, cx, y);
+          ctx.fillStyle = g;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "emboss") {
+          const off = Math.max(2, Math.round(3.5 * scale * k));
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.fillText(text, cx - off, y - off);
+          ctx.fillStyle = "rgba(0,0,0,0.85)";
+          ctx.fillText(text, cx + off, y + off);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else if (effectType === "doubleBorder") {
+          ctx.lineWidth = Math.max(7, Math.round(16 * scale * k));
+          ctx.strokeStyle = effCol;
+          ctx.strokeText(text, cx, y);
+          ctx.lineWidth = Math.max(3, Math.round(8 * scale * k));
+          ctx.strokeStyle = "#ffffff";
+          ctx.strokeText(text, cx, y);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        } else {
+          ctx.lineWidth = Math.max(3, Math.round(10 * scale * k));
+          ctx.strokeStyle = effCol;
+          ctx.strokeText(text, cx, y);
+          ctx.fillStyle = mainColor;
+          ctx.fillText(text, cx, y);
+        }
+        ctx.restore();
+      }
+
+      function drawCurvedTitleLine(ctx, text, cx, y, fontSize, scale, curvePct) {
+        const glyphs = typeof Intl !== "undefined" && Intl.Segmenter
+          ? Array.from(new Intl.Segmenter("hi", { granularity: "grapheme" }).segment(text)).map((s) => s.segment)
+          : Array.from(text);
+        const totalW = ctx.measureText(text).width;
+        if (glyphs.length <= 1 || totalW <= 10) {
+          drawStyledTextLine(ctx, text, cx, y, fontSize, scale, state.titleColor, state.strokeColor, state.titleEffect, state.effectThickness, state.effectColor);
+          return 0;
+        }
+        const bend = curvePct / 60;
+        const maxAngle = bend * (Math.PI * 0.68);
+        const radius = Math.abs(totalW / maxAngle);
+        const arcCenterY = bend > 0 ? y + radius : y + fontSize * 0.5 - radius;
+        const sagitta = radius * (1 - Math.cos(maxAngle * 0.5));
+
+        let currentArc = -totalW * 0.5;
+        for (const ch of glyphs) {
+          const cw = ctx.measureText(ch).width;
+          const charCenterArc = currentArc + cw * 0.5;
+          const theta = charCenterArc / radius;
+          ctx.save();
+          if (bend > 0) {
+            const px = cx + radius * Math.sin(theta);
+            const py = arcCenterY - radius * Math.cos(theta);
+            ctx.translate(px, py);
+            ctx.rotate(theta);
+          } else {
+            const px = cx + radius * Math.sin(theta);
+            const py = arcCenterY + radius * Math.cos(theta) - fontSize * 0.5;
+            ctx.translate(px, py);
+            ctx.rotate(-theta);
+          }
+          drawStyledTextLine(ctx, ch, 0, 0, fontSize, scale, state.titleColor, state.strokeColor, state.titleEffect, state.effectThickness, state.effectColor);
+          ctx.restore();
+          currentArc += cw;
+        }
+        return Math.round(sagitta * 0.65);
+      }
+
+      function renderPosterToCanvas(canvas, book) {
+        const W = canvas.width;
+        const H = canvas.height;
+        const scale = W / 1240;
+        const ctx = canvas.getContext("2d");
+
+        const padX = Math.round(34 * scale);
+        const padY = Math.round(34 * scale);
+
+        const activeBg = (book.customBgImg && book.customBgImg.complete && book.customBgImg.naturalWidth > 0)
+          ? book.customBgImg
+          : ((state.useCustomBg && customBgImage.complete && customBgImage.naturalWidth > 0) ? customBgImage : null);
+
+        if (activeBg) {
+          ctx.drawImage(activeBg, 0, 0, W, H);
+        } else {
+          const grad = ctx.createRadialGradient(W * 0.5, H * 0.45, W * 0.08, W * 0.5, H * 0.5, H * 0.78);
+          grad.addColorStop(0, shadeHexColor(state.bgMainColor, 14));
+          grad.addColorStop(0.55, state.bgMainColor);
+          grad.addColorStop(1, shadeHexColor(state.bgMainColor, -18));
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.save();
+          ctx.globalAlpha = 0.07;
+          const glowCol = shadeHexColor(state.bgMainColor, 45);
+          for (let i = 0; i < 18; i++) {
+            const rx = ((i * 197) % 100) * 0.01 * W;
+            const ry = ((i * 313) % 100) * 0.01 * H;
+            const rr = (140 + (i % 5) * 65) * scale;
+            const rg = ctx.createRadialGradient(rx, ry, 5, rx, ry, rr);
+            rg.addColorStop(0, glowCol);
+            rg.addColorStop(1, "transparent");
+            ctx.fillStyle = rg;
+            ctx.fillRect(0, 0, W, H);
+          }
+          ctx.restore();
+
+          const cornerSize = Math.round(165 * scale);
+
+          ctx.save();
+          ctx.translate(padX, padY);
+          drawCornerOrnament(ctx, cornerSize);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(W - padX, padY);
+          ctx.scale(-1, 1);
+          drawCornerOrnament(ctx, cornerSize);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(padX, H - padY);
+          ctx.scale(1, -1);
+          drawCornerOrnament(ctx, cornerSize);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(W - padX, H - padY);
+          ctx.scale(-1, -1);
+          drawCornerOrnament(ctx, cornerSize);
+          ctx.restore();
+
+          drawCenterDividerOrnament(ctx, W * 0.5, padY + Math.round(44 * scale), Math.round(290 * scale));
+          ctx.save();
+          ctx.translate(W * 0.5, H - padY - Math.round(44 * scale));
+          ctx.scale(1, -1);
+          drawCenterDividerOrnament(ctx, 0, 0, Math.round(290 * scale));
+          ctx.restore();
+        }
+
+        // सभी दृश्यमान लोगो (लोगो 1, लोगो 2, लोगो 3, लोगो 4...) अपनी सेट की गई जगह पर रेंडर करना
+        const logoTopY = Math.round(76 * scale);
+        const maxLogoBox = Math.round(235 * scale);
+        state.logos.forEach((logo) => {
+          if (!logo.visible || logo.isPlaceholder || !logo.img || !logo.img.complete || logo.img.naturalWidth <= 0) return;
+          const boxSize = Math.round(W * (logo.sizePct / 100));
+          const r = logo.img.naturalWidth / logo.img.naturalHeight;
+          const lw = r >= 1 ? boxSize : Math.round(boxSize * r);
+          const lh = r >= 1 ? Math.round(boxSize / r) : boxSize;
+          const lx = Math.round((logo.xPct / 100) * W - lw / 2);
+          const ly = Math.round((logo.yPct / 100) * H - lh / 2);
+          ctx.drawImage(logo.img, lx, ly, lw, lh);
+        });
+
+        // पुस्तक का नाम
+        let cursorY = logoTopY + maxLogoBox + Math.round(76 * scale);
+        const titleFontSize = Math.round(92 * scale * (state.titleScale / 100));
+        ctx.save();
+        ctx.font = `700 ${titleFontSize}px "${state.titleFont}", "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const titleLines = wrapTextLines(ctx, book.title, W - Math.round(160 * scale));
+        const titleLineHeight = Math.round(titleFontSize * 1.18);
+
+        titleLines.forEach((line) => {
+          if (Math.abs(state.titleCurve) >= 4) {
+            const extraCurveH = drawCurvedTitleLine(ctx, line, W * 0.5, cursorY, titleFontSize, scale, state.titleCurve);
+            cursorY += titleLineHeight + extraCurveH;
+          } else {
+            drawStyledTextLine(
+              ctx,
+              line,
+              W * 0.5,
+              cursorY,
+              titleFontSize,
+              scale,
+              state.titleColor,
+              state.strokeColor,
+              state.titleEffect,
+              state.effectThickness,
+              state.effectColor
+            );
+            cursorY += titleLineHeight;
+          }
+        });
+
+        if (state.titleSwashStyle && state.titleSwashStyle !== "none" && titleLines.length > 0) {
+          const lastLineWidth = Math.min(
+            W - Math.round(220 * scale),
+            Math.max(Math.round(320 * scale), ctx.measureText(titleLines[titleLines.length - 1]).width)
+          );
+          const addedH = drawTitleOrnamentUnderneath(
+            ctx,
+            state.titleSwashStyle,
+            W * 0.5,
+            cursorY + Math.round(2 * scale),
+            lastLineWidth,
+            scale,
+            state.swashColor || state.titleColor,
+            state.strokeColor
+          );
+          cursorY += addedH;
+        }
+        ctx.restore();
+
+        // नीचे से कृतिकार व प्रकाशक की गणना
+        const pubFontSize = Math.round(44 * scale * (state.pubScale / 100));
+        const authorFontSize = Math.round(48 * scale * (state.authorScale / 100));
+
+        ctx.font = `700 ${pubFontSize}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
+        const pubLines = wrapTextLines(ctx, book.publisher, W - Math.round(170 * scale));
+        const pubLineHeight = Math.round(pubFontSize * 1.26);
+        const pubBlockHeight = pubLines.length * pubLineHeight;
+
+        ctx.font = `700 ${authorFontSize}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
+        const authorLines = wrapTextLines(ctx, book.author, W - Math.round(170 * scale));
+        const authorLineHeight = Math.round(authorFontSize * 1.26);
+        const authorBlockHeight = authorLines.length * authorLineHeight;
+
+        const bottomMargin = padY + Math.round(88 * scale);
+        const pubStartY = H - bottomMargin - pubBlockHeight;
+        const authorStartY = pubStartY - Math.round(28 * scale) - authorBlockHeight;
+
+        // बीच का कवर फ़ोटो
+        if (book.coverImg) {
+          const availTop = cursorY + Math.round(24 * scale);
+          const availBottom = authorStartY - Math.round(24 * scale);
+          const availH = availBottom - availTop;
+          const availW = W - Math.round(280 * scale);
+          if (availH > 80) {
+            const ir = book.coverImg.width / book.coverImg.height;
+            let cw = availW;
+            let ch = cw / ir;
+            if (ch > availH) {
+              ch = availH;
+              cw = ch * ir;
+            }
+            const cx = (W - cw) * 0.5;
+            const cy = availTop + (availH - ch) * 0.5;
+
+            ctx.save();
+            ctx.shadowColor = "rgba(0,0,0,0.65)";
+            ctx.shadowBlur = 28 * scale;
+            ctx.shadowOffsetY = 12 * scale;
+            ctx.drawImage(book.coverImg, cx, cy, cw, ch);
+            ctx.restore();
+          }
+        }
+
+        // कृतिकार / लेखक का नाम
+        ctx.save();
+        ctx.font = `700 ${authorFontSize}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        let ay = authorStartY;
+        authorLines.forEach((line) => {
+          drawStyledTextLine(
+            ctx,
+            line,
+            W * 0.5,
+            ay,
+            authorFontSize,
+            scale * 0.65,
+            state.authorColor,
+            state.strokeColor,
+            state.bodyEffect,
+            state.effectThickness,
+            state.effectColor
+          );
+          ay += authorLineHeight;
+        });
+        ctx.restore();
+
+        // प्रकाशक का नाम व पता
+        ctx.save();
+        ctx.font = `700 ${pubFontSize}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        let py = pubStartY;
+        pubLines.forEach((line) => {
+          drawStyledTextLine(
+            ctx,
+            line,
+            W * 0.5,
+            py,
+            pubFontSize,
+            scale * 0.62,
+            state.pubColor,
+            state.strokeColor,
+            state.bodyEffect,
+            state.effectThickness,
+            state.effectColor
+          );
+          py += pubLineHeight;
+        });
+        ctx.restore();
+      }
+
+      function renderCurrentPoster() {
+        const canvas = document.getElementById("posterPreviewCanvas");
+        const book = state.books[state.selectedIndex];
+        if (!canvas || !book) return;
+        renderPosterToCanvas(canvas, book);
+        const badgeEl = document.getElementById("currentBookBadge");
+        if (badgeEl) badgeEl.textContent = `पुस्तक #${book.id} / ${state.books.length}`;
+        const metaEl = document.getElementById("previewMetaText");
+        if (metaEl) metaEl.textContent = `ग्रंथ क्रमांक: ${book.id}`;
+      }
+
+      function syncFormWithSelectedBook() {
+        const book = state.books[state.selectedIndex];
+        if (!book) return;
+        const titleEl = document.getElementById("inputBookTitle");
+        const authorEl = document.getElementById("inputBookAuthor");
+        const pubEl = document.getElementById("inputBookPublisher");
+        if (titleEl) titleEl.value = book.title || "";
+        if (authorEl) authorEl.value = book.author || "";
+        if (pubEl) pubEl.value = book.publisher || "";
+        renderCurrentPoster();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderBooksTable(filterText = "") {
+        const tbody = document.getElementById("booksTableBody");
+        if (!tbody) return;
+        const q = String(filterText || "").trim().toLowerCase();
+        tbody.innerHTML = "";
+
+        state.books.forEach((book, idx) => {
+          const matchStr = `${book.id} ${book.title} ${book.author}`.toLowerCase();
+          if (q && !matchStr.includes(q)) return;
+
+          const tr = document.createElement("tr");
+          tr.className = idx === state.selectedIndex ? "bg-emerald-50/90" : "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="p-2.5 font-extrabold text-emerald-950">${book.id}</td>
+            <td class="p-2.5">
+              <div class="font-extrabold text-slate-900">${escapeHtml(book.title)}</div>
+              <div class="text-[11px] text-slate-600 whitespace-pre-line">${escapeHtml(book.author)}</div>
+            </td>
+            <td class="p-2.5 text-center space-y-1">
+              <div>
+                ${book.coverImg
+                  ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">कवर लगा है</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px]">कवर खाली</span>'}
+              </div>
+              <label class="inline-block cursor-pointer px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-bold">
+                ${book.customBgImg ? "पोस्टर बदलें ✓" : "+ पोस्टर डालें"}
+                <input type="file" accept="image/*" data-bg-idx="${idx}" class="inpRowBgFile hidden" />
+              </label>
+            </td>
+            <td class="p-2.5 text-center">
+              <div class="flex items-center justify-center gap-1">
+                <button type="button" data-idx="${idx}" class="btnSelectRow px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">देखें</button>
+                ${state.books.length > 1 ? `<button type="button" data-del-idx="${idx}" title="हटाएँ" class="btnDeleteRow px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold cursor-pointer">✕</button>` : ""}
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll(".inpRowBgFile").forEach((inp) => {
+          inp.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const rowIdx = Number(e.target.getAttribute("data-bg-idx"));
+            try {
+              state.books[rowIdx].customBgImg = await loadImageFromFile(file);
+              state.books[rowIdx].folderBgIndex = -1;
+              state.selectedIndex = rowIdx;
+              syncFormWithSelectedBook();
+              renderBooksTable(document.getElementById("searchBooksInput").value);
+              showToast(`पुस्तक #${state.books[rowIdx].id} पर आपका चुना हुआ पोस्टर लग गया!`);
+            } catch (err) {
+              showToast("पोस्टर फ़ोटो लोड नहीं हो सका।");
+            }
+            e.target.value = "";
+          });
+        });
+
+        tbody.querySelectorAll(".btnSelectRow").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedIndex = Number(btn.getAttribute("data-idx"));
+            syncFormWithSelectedBook();
+            switchTab("master");
+          });
+        });
+
+        tbody.querySelectorAll(".btnDeleteRow").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const delIdx = Number(btn.getAttribute("data-del-idx"));
+            state.books.splice(delIdx, 1);
+            state.books.forEach((b, i) => { b.id = i + 1; });
+            if (state.selectedIndex >= state.books.length) state.selectedIndex = state.books.length - 1;
+            updateTotalCountsUI();
+            syncFormWithSelectedBook();
+            renderBooksTable(document.getElementById("searchBooksInput").value);
+            showToast("पुस्तक हटाई गई और क्रमांक अपडेट कर दिए गए।");
+          });
+        });
+      }
+
+      function updateTotalCountsUI() {
+        const book = state.books[state.selectedIndex];
+        if (book) {
+          document.getElementById("currentBookBadge").textContent = `पुस्तक #${book.id} / ${state.books.length}`;
+        }
+      }
+
+      function ensureBookCapacity(neededCount) {
+        const currentPub = document.getElementById("inputBookPublisher").value || DEFAULT_PUBLISHER;
+        while (state.books.length < neededCount) {
+          const nextId = state.books.length + 1;
+          state.books.push({
+            id: nextId,
+            title: `ग्रंथ क्रमांक ${nextId}`,
+            author: "संपादक\nज्ञानकुटी साहित्य केन्द्र",
+            publisher: currentPub,
+            coverImg: null,
+            customBgImg: null,
+            folderBgIndex: -1
+          });
+        }
+        updateTotalCountsUI();
+      }
+
+      function switchTab(tab) {
+        const isMaster = tab === "master";
+        document.getElementById("panelMaster").classList.toggle("hidden", !isMaster);
+        document.getElementById("panelBulkList").classList.toggle("hidden", isMaster);
+
+        const tM = document.getElementById("tabMaster");
+        const tB = document.getElementById("tabBulkList");
+        if (isMaster) {
+          tM.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-900 text-amber-300 shadow transition cursor-pointer";
+          tB.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition cursor-pointer";
+        } else {
+          tB.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-900 text-amber-300 shadow transition cursor-pointer";
+          tM.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition cursor-pointer";
+          renderBooksTable(document.getElementById("searchBooksInput").value);
+        }
+      }
+
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function loadFolderEntryImage(entryIdx) {
+        if (entryIdx < 0 || entryIdx >= folderBgLibrary.length) return null;
+        if (loadedHandleCache.has(entryIdx)) {
+          return loadedHandleCache.get(entryIdx);
+        }
+        const item = folderBgLibrary[entryIdx];
+        const file = item.handle ? await item.handle.getFile() : item.file;
+        const url = URL.createObjectURL(file);
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = url;
+        });
+        if (loadedHandleCache.size > 40) {
+          const firstKey = loadedHandleCache.keys().next().value;
+          const oldImg = loadedHandleCache.get(firstKey);
+          if (oldImg && oldImg.src && oldImg.src.startsWith("blob:")) {
+            URL.revokeObjectURL(oldImg.src);
+          }
+          loadedHandleCache.delete(firstKey);
+        }
+        loadedHandleCache.set(entryIdx, img);
+        return img;
+      }
+
+      async function applyFolderBgToBook(bookIdx, libIdx) {
+        const book = state.books[bookIdx];
+        if (!book || folderBgLibrary.length === 0) return;
+        const safeIdx = ((libIdx % folderBgLibrary.length) + folderBgLibrary.length) % folderBgLibrary.length;
+        try {
+          const img = await loadFolderEntryImage(safeIdx);
+          book.folderBgIndex = safeIdx;
+          book.customBgImg = img;
+        } catch (err) {}
+      }
+
+      async function renderFolderGalleryGrid() {
+        const grid = document.getElementById("folderThumbnailsGrid");
+        const pageLbl = document.getElementById("lblFolderPageInfo");
+        if (!grid) return;
+        const q = (document.getElementById("inputSearchFolderBg")?.value || "").trim().toLowerCase();
+        const filtered = [];
+        for (let i = 0; i < folderBgLibrary.length; i++) {
+          if (!q || folderBgLibrary[i].name.toLowerCase().includes(q)) {
+            filtered.push({ libIdx: i, name: folderBgLibrary[i].name });
+          }
+        }
+        const totalPages = Math.max(1, Math.ceil(filtered.length / FOLDER_PAGE_SIZE));
+        if (folderGalleryPage >= totalPages) folderGalleryPage = totalPages - 1;
+        if (folderGalleryPage < 0) folderGalleryPage = 0;
+        if (pageLbl) pageLbl.textContent = `${folderGalleryPage + 1} / ${totalPages}`;
+
+        grid.innerHTML = "";
+        const slice = filtered.slice(folderGalleryPage * FOLDER_PAGE_SIZE, (folderGalleryPage + 1) * FOLDER_PAGE_SIZE);
+        const currentBook = state.books[state.selectedIndex];
+
+        for (const item of slice) {
+          const isSelected = currentBook && currentBook.folderBgIndex === item.libIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.title = item.name;
+          btn.className = `group relative rounded-lg overflow-hidden border-2 bg-white aspect-[3/4] flex flex-col items-center justify-center cursor-pointer transition ${
+            isSelected ? "border-emerald-600 ring-2 ring-emerald-400" : "border-slate-200 hover:border-indigo-500"
+          }`;
+          btn.innerHTML = `<span class="text-[9px] font-bold text-slate-500 px-1 truncate w-full text-center">${item.name}</span>`;
+          btn.addEventListener("click", async () => {
+            await applyFolderBgToBook(state.selectedIndex, item.libIdx);
+            renderCurrentPoster();
+            renderFolderGalleryGrid();
+            showToast(`"${item.name}" पोस्टर पुस्तक #${currentBook.id} पर सेट हो गया!`);
+          });
+          grid.appendChild(btn);
+
+          loadFolderEntryImage(item.libIdx).then((img) => {
+            if (img && img.src && btn.isConnected) {
+              btn.innerHTML = `
+                <img src="${img.src}" alt="${item.name}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-0 inset-x-0 bg-black/65 text-white text-[8px] px-1 py-0.5 truncate">${item.name}</span>
+              `;
+            }
+          }).catch(() => {});
+        }
+      }
+
+      function setProgress(show, label = "", pct = 0) {
+        const wrap = document.getElementById("progressBarWrap");
+        if (!wrap) return;
+        if (!show) {
+          wrap.classList.add("hidden");
+          return;
+        }
+        wrap.classList.remove("hidden");
+        document.getElementById("progressLabel").textContent = label;
+        document.getElementById("progressPercent").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      function createExportCanvas() {
+        const w = Number(document.getElementById("selectExportDpi").value) || 1654;
+        const h = Math.round(w * 1.4142);
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        return c;
+      }
+
+      function bindEvents() {
+        document.getElementById("tabMaster").addEventListener("click", () => switchTab("master"));
+        document.getElementById("tabBulkList").addEventListener("click", () => switchTab("bulk"));
+
+        document.getElementById("btnPrevBook").addEventListener("click", async () => {
+          state.selectedIndex = (state.selectedIndex - 1 + state.books.length) % state.books.length;
+          const b = state.books[state.selectedIndex];
+          if (b && b.folderBgIndex >= 0 && !b.customBgImg) {
+            await applyFolderBgToBook(state.selectedIndex, b.folderBgIndex);
+          }
+          syncFormWithSelectedBook();
+        });
+
+        document.getElementById("btnNextBook").addEventListener("click", async () => {
+          state.selectedIndex = (state.selectedIndex + 1) % state.books.length;
+          const b = state.books[state.selectedIndex];
+          if (b && b.folderBgIndex >= 0 && !b.customBgImg) {
+            await applyFolderBgToBook(state.selectedIndex, b.folderBgIndex);
+          }
+          syncFormWithSelectedBook();
+        });
+
+        document.getElementById("inputBookTitle").addEventListener("input", (e) => {
+          state.books[state.selectedIndex].title = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("inputBookAuthor").addEventListener("input", (e) => {
+          state.books[state.selectedIndex].author = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("inputBookPublisher").addEventListener("input", (e) => {
+          state.books[state.selectedIndex].publisher = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("colorTitleText").addEventListener("input", (e) => {
+          state.titleColor = e.target.value;
+          state.swashColor = e.target.value;
+          document.getElementById("colorSwash").value = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorAuthorText").addEventListener("input", (e) => {
+          state.authorColor = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorPubText").addEventListener("input", (e) => {
+          state.pubColor = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorTextStroke").addEventListener("input", (e) => {
+          state.strokeColor = e.target.value;
+          state.effectColor = e.target.value;
+          document.getElementById("colorEffectCustom").value = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorEffectCustom").addEventListener("input", (e) => {
+          state.effectColor = e.target.value;
+          state.strokeColor = e.target.value;
+          document.getElementById("colorTextStroke").value = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.querySelectorAll(".btnTitleFx").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const fx = btn.getAttribute("data-fx");
+            state.titleEffect = fx;
+            document.querySelectorAll(".btnTitleFx").forEach((b) => {
+              b.className = "btnTitleFx p-2 rounded-xl border text-center bg-white hover:border-purple-500 transition cursor-pointer";
+            });
+            btn.className = "btnTitleFx p-2 rounded-xl border-2 border-purple-600 text-center bg-purple-50 transition cursor-pointer";
+            renderCurrentPoster();
+          });
+        });
+
+        document.getElementById("rangeEffectThickness").addEventListener("input", (e) => {
+          state.effectThickness = Number(e.target.value);
+          document.getElementById("lblEffectThickness").textContent = `${state.effectThickness}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangeTitleCurve").addEventListener("input", (e) => {
+          state.titleCurve = Number(e.target.value);
+          document.getElementById("lblTitleCurve").textContent = `${state.titleCurve}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("selectBodyEffect").addEventListener("change", (e) => {
+          state.bodyEffect = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorBgMain").addEventListener("input", (e) => {
+          state.bgMainColor = e.target.value;
+          renderCurrentPoster();
+        });
+        document.getElementById("colorOrnament").addEventListener("input", (e) => {
+          state.ornamentColor = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("btnResetColors").addEventListener("click", () => {
+          Object.assign(state, DEFAULT_COLORS);
+          state.effectColor = DEFAULT_COLORS.strokeColor;
+          state.swashColor = DEFAULT_COLORS.titleColor;
+          document.getElementById("colorSwash").value = DEFAULT_COLORS.titleColor;
+          syncColorInputsUI();
+          renderCurrentPoster();
+          showToast("डिफ़ॉल्ट रंग वापस सेट कर दिए गए।");
+        });
+
+        document.querySelectorAll(".btnColorTheme").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-theme");
+            if (COLOR_THEMES[key]) {
+              Object.assign(state, COLOR_THEMES[key]);
+              state.effectColor = COLOR_THEMES[key].strokeColor;
+              state.swashColor = COLOR_THEMES[key].titleColor;
+              document.getElementById("colorSwash").value = COLOR_THEMES[key].titleColor;
+              syncColorInputsUI();
+              renderCurrentPoster();
+              showToast(`"${btn.textContent}" रंग थीम सभी पोस्टर पर लागू हो गई!`);
+            }
+          });
+        });
+
+        document.getElementById("btnApplyPublisherAll").addEventListener("click", () => {
+          const pub = document.getElementById("inputBookPublisher").value;
+          state.books.forEach((b) => { b.publisher = pub; });
+          renderCurrentPoster();
+          showToast(`यह प्रकाशक नाम सभी ${state.books.length} पुस्तकों पर लागू हो गया!`);
+        });
+
+        document.getElementById("btnAddNewBookSingle").addEventListener("click", () => {
+          const nextId = state.books.length + 1;
+          const currentPub = document.getElementById("inputBookPublisher").value || DEFAULT_PUBLISHER;
+          state.books.push({
+            id: nextId,
+            title: `नई पुस्तक ${nextId}`,
+            author: "कृतिकार\nब्रह्मचारीश्री विनोद जी",
+            publisher: currentPub,
+            coverImg: null,
+            customBgImg: null
+          });
+          state.selectedIndex = state.books.length - 1;
+          updateTotalCountsUI();
+          syncFormWithSelectedBook();
+          showToast(`नई पुस्तक #${nextId} जुड़ गई (कुल ${state.books.length} पुस्तकें)!`);
+        });
+
+        document.getElementById("btnOpenBulkAddModal").addEventListener("click", () => {
+          document.getElementById("bulkAddBox").classList.remove("hidden");
+        });
+
+        document.getElementById("btnCloseBulkAddModal").addEventListener("click", () => {
+          document.getElementById("bulkAddBox").classList.add("hidden");
+        });
+
+        function applyParsedRowsToBooks(rows, mode = "replace") {
+          const validRows = rows.filter((r) => r && (r.title || "").trim().length > 0);
+          if (!validRows.length) {
+            showToast("सूची में कोई वैध ग्रंथ नाम नहीं मिला।");
+            return;
+          }
+          const currentPub = document.getElementById("inputBookPublisher").value || DEFAULT_PUBLISHER;
+          const formattedBooks = validRows.map((r, i) => {
+            const cleanTitle = String(r.title || "").trim();
+            const rawAuth = String(r.author || "").trim();
+            const author = rawAuth
+              ? (rawAuth.includes("\n") ? rawAuth : `कृतिकार\n${rawAuth}`)
+              : "संपादक\nज्ञानकुटी साहित्य केन्द्र";
+            const pub = String(r.publisher || "").trim() || currentPub;
+            return {
+              id: i + 1,
+              title: cleanTitle,
+              author,
+              publisher: pub,
+              coverImg: null,
+              customBgImg: null,
+              folderBgIndex: -1
+            };
+          });
+
+          if (mode === "replace") {
+            state.books = formattedBooks;
+            state.selectedIndex = 0;
+          } else {
+            formattedBooks.forEach((b) => {
+              b.id = state.books.length + 1;
+              state.books.push(b);
+            });
+          }
+          updateTotalCountsUI();
+          syncFormWithSelectedBook();
+          renderBooksTable(document.getElementById("searchBooksInput").value);
+          showToast(`${formattedBooks.length} ग्रंथों की सूची अपने-आप लोड हो गई (कुल ${state.books.length} पोस्टर)!`);
+        }
+
+        function parseRawTextToRows(rawText) {
+          const lines = String(rawText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const rows = [];
+          lines.forEach((line, idx) => {
+            let parts = [];
+            if (line.includes("\t")) {
+              parts = line.split("\t").map((p) => p.trim());
+            } else if (line.includes("|")) {
+              parts = line.split("|").map((p) => p.trim());
+            } else if (line.includes(" - ")) {
+              parts = line.split(" - ").map((p) => p.trim());
+            } else {
+              parts = [line];
+            }
+
+            if (parts.length > 1 && /^\d+[\.\)]?$/.test(parts[0])) {
+              parts.shift();
+            } else if (parts.length === 1) {
+              parts[0] = parts[0].replace(/^\d+[\.\)\-]\s*/, "").trim();
+            }
+
+            const title = (parts[0] || "").trim();
+            const author = (parts[1] || "").trim();
+            const publisher = (parts[2] || "").trim();
+
+            if (idx === 0 && /^(क्र|क्रमांक|sr|no|पुस्तक|ग्रंथ|title|book)/i.test(title) && (!author || /^(कृतिकार|लेखक|अधिकार|author)/i.test(author))) {
+              return;
+            }
+            if (title) rows.push({ title, author, publisher });
+          });
+          return rows;
+        }
+
+        document.getElementById("btnDownloadSampleExcel").addEventListener("click", () => {
+          if (typeof XLSX === "undefined") {
+            showToast("Excel लाइब्रेरी लोड हो रही है, कृपया १ सेकंड बाद पुनः प्रयास करें।");
+            return;
+          }
+          const sampleData = [
+            ["क्रमांक", "ग्रंथ का नाम", "कृतिकार / अधिकार", "प्रकाशक (वैकल्पिक)"],
+            [1, "समयसार", "आचार्य कुन्दकुन्द स्वामी", ""],
+            [2, "तत्त्वार्थसूत्र", "आचार्य उमास्वामी", ""],
+            [3, "भक्तामर स्तोत्र", "आचार्य मानतुंग स्वामी", ""]
+          ];
+          const ws = XLSX.utils.aoa_to_sheet(sampleData);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Granth_List");
+          XLSX.writeFile(wb, "Granth_List_Sample.xlsx");
+        });
+
+        document.getElementById("importExcelWordInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const modeEl = document.querySelector('input[name="importListMode"]:checked');
+          const mode = modeEl ? modeEl.value : "replace";
+          const ext = file.name.split(".").pop().toLowerCase();
+
+          try {
+            if (ext === "xlsx" || ext === "xls" || ext === "csv") {
+              const buf = await file.arrayBuffer();
+              const wb = XLSX.read(buf, { type: "array" });
+              const firstSheet = wb.Sheets[wb.SheetNames[0]];
+              const aoa = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
+              const rows = [];
+              aoa.forEach((rowArr, idx) => {
+                const cells = rowArr.map((c) => String(c || "").trim());
+                if (cells.every((c) => !c)) return;
+                if (cells.length > 1 && /^\d+[\.\)]?$/.test(cells[0])) {
+                  cells.shift();
+                }
+                const title = (cells[0] || "").trim();
+                const author = (cells[1] || "").trim();
+                const publisher = (cells[2] || "").trim();
+                if (idx === 0 && /^(क्र|क्रमांक|sr|no|पुस्तक|ग्रंथ|title|book)/i.test(title)) return;
+                if (title) rows.push({ title, author, publisher });
+              });
+              applyParsedRowsToBooks(rows, mode);
+            } else if (ext === "docx") {
+              const buf = await file.arrayBuffer();
+              const result = await mammoth.extractRawText({ arrayBuffer: buf });
+              const rows = parseRawTextToRows(result.value || "");
+              applyParsedRowsToBooks(rows, mode);
+            } else {
+              const text = await file.text();
+              const rows = parseRawTextToRows(text);
+              applyParsedRowsToBooks(rows, mode);
+            }
+          } catch (err) {
+            showToast("फ़ाइल पढ़ने में त्रुटि हुई—कृपया फ़ाइल का प्रारूप जांचें।");
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("btnAddBlankSlots").addEventListener("click", () => {
+          const count = Math.max(1, Math.min(500, Number(document.getElementById("inputBlankSlotsCount").value) || 10));
+          ensureBookCapacity(state.books.length + count);
+          renderBooksTable(document.getElementById("searchBooksInput").value);
+          showToast(`${count} नए पुस्तक स्लॉट जुड़ गए! अब कुल ${state.books.length} पुस्तकें हैं।`);
+        });
+
+        document.getElementById("btnConfirmBulkAddBooks").addEventListener("click", () => {
+          const raw = document.getElementById("bulkNewBooksTextarea").value.trim();
+          if (!raw) {
+            showToast("कृपया पहले नाम पेस्ट करें या ऊपर से Excel/Word फ़ाइल चुनें।");
+            return;
+          }
+          const modeEl = document.querySelector('input[name="importListMode"]:checked');
+          const mode = modeEl ? modeEl.value : "replace";
+          const rows = parseRawTextToRows(raw);
+          applyParsedRowsToBooks(rows, mode);
+          document.getElementById("bulkNewBooksTextarea").value = "";
+        });
+
+        document.getElementById("selectTitleFont").addEventListener("change", async (e) => {
+          state.titleFont = e.target.value;
+          try { await document.fonts.load(`700 64px "${state.titleFont}"`); } catch (err) {}
+          renderCurrentPoster();
+        });
+
+        document.getElementById("selectBodyFont").addEventListener("change", async (e) => {
+          state.bodyFont = e.target.value;
+          try { await document.fonts.load(`700 44px "${state.bodyFont}"`); } catch (err) {}
+          renderCurrentPoster();
+        });
+
+        document.getElementById("selectTitleSwashStyle").addEventListener("change", (e) => {
+          state.titleSwashStyle = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangeSwashScale").addEventListener("input", (e) => {
+          state.swashScale = Number(e.target.value);
+          document.getElementById("lblSwashScale").textContent = `${state.swashScale}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("colorSwash").addEventListener("input", (e) => {
+          state.swashColor = e.target.value;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("customFontFileInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          const selTitle = document.getElementById("selectTitleFont");
+          const selBody = document.getElementById("selectBodyFont");
+          let lastLoadedName = "";
+          for (const file of files) {
+            try {
+              const fontName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+              const buf = await file.arrayBuffer();
+              const face = new FontFace(fontName, buf);
+              await face.load();
+              document.fonts.add(face);
+              const opt1 = new Option(`${fontName} (कस्टम/AMS)`, fontName);
+              const opt2 = new Option(`${fontName} (कस्टम/AMS)`, fontName);
+              selTitle.add(opt1, 0);
+              selBody.add(opt2, 0);
+              lastLoadedName = fontName;
+            } catch (err) {
+              showToast(`फ़ॉन्ट लोड त्रुटि: ${file.name}`);
+            }
+          }
+          if (lastLoadedName) {
+            selTitle.value = lastLoadedName;
+            state.titleFont = lastLoadedName;
+            renderCurrentPoster();
+            showToast(`कस्टम फ़ॉन्ट "${lastLoadedName}" जुड़ गया और शीर्षक पर लागू हो गया!`);
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("selectAmsPreset").addEventListener("change", (e) => {
+          if (e.target.value) {
+            document.getElementById("inputLocalFontName").value = e.target.value;
+          }
+        });
+
+        document.getElementById("btnApplyLocalFont").addEventListener("click", () => {
+          const rawName = document.getElementById("inputLocalFontName").value.trim();
+          if (!rawName) return;
+          const selTitle = document.getElementById("selectTitleFont");
+          const opt = new Option(`${rawName} (इंस्टॉल फ़ॉन्ट)`, rawName);
+          selTitle.add(opt, 0);
+          selTitle.value = rawName;
+          state.titleFont = rawName;
+          renderCurrentPoster();
+          showToast(`फ़ॉन्ट "${rawName}" शीर्षक पर लागू किया गया!`);
+        });
+
+        document.getElementById("rangeTitleScale").addEventListener("input", (e) => {
+          state.titleScale = Number(e.target.value);
+          document.getElementById("lblTitleSize").textContent = `${state.titleScale}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangeAuthorScale").addEventListener("input", (e) => {
+          state.authorScale = Number(e.target.value);
+          document.getElementById("lblAuthorSize").textContent = `${state.authorScale}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangePubScale").addEventListener("input", (e) => {
+          state.pubScale = Number(e.target.value);
+          document.getElementById("lblPubSize").textContent = `${state.pubScale}%`;
+          renderCurrentPoster();
+        });
+
+        document.getElementById("customBgDesignInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            customBgImage.onload = () => {
+              state.useCustomBg = true;
+              state.books.forEach((b) => { b.customBgImg = null; });
+              document.getElementById("bgStatusBadge").textContent = "सभी पर एक डिज़ाइन सक्रिय";
+              try { localStorage.setItem("jain_poster_exact_bg_design", dataUrl); } catch (err) {}
+              renderCurrentPoster();
+              showToast("आपकी पोस्टर डिज़ाइन सभी पोस्टर के पीछे सेव हो गई!");
+            };
+            customBgImage.src = dataUrl;
+          };
+          reader.readAsDataURL(file);
+          e.target.value = "";
+        });
+
+        document.getElementById("bulkBgDesignsInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+          let attached = 0;
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const match = f.name.match(/^(\d+)/);
+            const targetIdx = match ? Number(match[1]) - 1 : i;
+            if (targetIdx >= 0 && targetIdx < 2000) {
+              ensureBookCapacity(targetIdx + 1);
+              try {
+                state.books[targetIdx].customBgImg = await loadImageFromFile(f);
+                attached++;
+              } catch (err) {}
+            }
+          }
+          document.getElementById("bgStatusBadge").textContent = `${attached} अलग बैकग्राउंड सक्रिय`;
+          renderCurrentPoster();
+          showToast(`एक साथ ${attached} पुस्तकों के अलग-अलग बैकग्राउंड लग गए (कुल ${state.books.length} पोस्टर)!`);
+          e.target.value = "";
+        });
+
+        document.getElementById("btnResetBgDesign").addEventListener("click", () => {
+          state.useCustomBg = false;
+          state.books.forEach((b) => {
+            b.customBgImg = null;
+            b.folderBgIndex = -1;
+          });
+          document.getElementById("bgStatusBadge").textContent = "डिफ़ॉल्ट डिज़ाइन";
+          try { localStorage.removeItem("jain_poster_exact_bg_design"); } catch (err) {}
+          renderCurrentPoster();
+          showToast("सभी कस्टम बैकग्राउंड हटा दिए गए।");
+        });
+
+        async function onHugeFolderReady() {
+          if (folderBgLibrary.length === 0) {
+            showToast("इस फ़ोल्डर में कोई इमेज फ़ाइल नहीं मिली।");
+            return;
+          }
+          folderGalleryPage = 0;
+          document.getElementById("hugeFolderAutoBox").classList.remove("hidden");
+          document.getElementById("hugeFolderCountLabel").textContent = `फ़ोल्डर से जुड़े पोस्टर: ${folderBgLibrary.length.toLocaleString("hi-IN")}`;
+          document.getElementById("bgStatusBadge").textContent = `${folderBgLibrary.length} पोस्टर लाइब्रेरी सक्रिय`;
+          await renderFolderGalleryGrid();
+          showToast(`फ़ोल्डर से ${folderBgLibrary.length} पोस्टर जुड़ गए! नीचे गैलरी से अपनी पसंद का पोस्टर चुनें।`);
+        }
+
+        document.getElementById("btnToggleFolderGallery").addEventListener("click", () => {
+          document.getElementById("folderGalleryPickerWrap").classList.toggle("hidden");
+        });
+
+        document.getElementById("inputSearchFolderBg").addEventListener("input", () => {
+          folderGalleryPage = 0;
+          renderFolderGalleryGrid();
+        });
+
+        document.getElementById("btnFolderPrevPage").addEventListener("click", () => {
+          if (folderGalleryPage > 0) {
+            folderGalleryPage--;
+            renderFolderGalleryGrid();
+          }
+        });
+
+        document.getElementById("btnFolderNextPage").addEventListener("click", () => {
+          folderGalleryPage++;
+          renderFolderGalleryGrid();
+        });
+
+        document.getElementById("btnApplyCurrentFolderBgToAll").addEventListener("click", () => {
+          const cur = state.books[state.selectedIndex];
+          if (!cur || !cur.customBgImg) {
+            showToast("पहले नीचे गैलरी से कोई एक पोस्टर चुनें।");
+            return;
+          }
+          state.books.forEach((b) => {
+            b.customBgImg = cur.customBgImg;
+            b.folderBgIndex = cur.folderBgIndex;
+          });
+          renderCurrentPoster();
+          showToast(`आपका चुना हुआ पोस्टर सभी ${state.books.length} पुस्तकों पर लागू हो गया!`);
+        });
+
+        document.getElementById("btnPickHugeFolder").addEventListener("click", async () => {
+          if (window.showDirectoryPicker) {
+            try {
+              const dirHandle = await window.showDirectoryPicker();
+              showToast("फ़ोल्डर स्कैन हो रहा है, कृपया प्रतीक्षा करें...");
+              folderBgLibrary.length = 0;
+              loadedHandleCache.clear();
+              const imgExt = /\.(jpe?g|png|webp|bmp)$/i;
+              async function scanDir(handle, depth = 0) {
+                if (depth > 3) return;
+                for await (const entry of handle.values()) {
+                  if (entry.kind === "file" && imgExt.test(entry.name)) {
+                    folderBgLibrary.push({ name: entry.name, handle: entry });
+                  } else if (entry.kind === "directory") {
+                    await scanDir(entry, depth + 1);
+                  }
+                }
+              }
+              await scanDir(dirHandle, 0);
+              folderBgLibrary.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+              await onHugeFolderReady();
+            } catch (err) {
+              if (err && err.name !== "AbortError") {
+                document.getElementById("fallbackFolderInput").click();
+              }
+            }
+          } else {
+            document.getElementById("fallbackFolderInput").click();
+          }
+        });
+
+        document.getElementById("fallbackFolderInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => /\.(jpe?g|png|webp|bmp)$/i.test(f.name));
+          if (!files.length) return;
+          folderBgLibrary.length = 0;
+          loadedHandleCache.clear();
+          files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+          files.forEach((f) => folderBgLibrary.push({ name: f.name, file: f }));
+          await onHugeFolderReady();
+          e.target.value = "";
+        });
+
+        document.getElementById("btnAutoPickSingleBg").addEventListener("click", async () => {
+          if (folderBgLibrary.length === 0) return;
+          const randIdx = Math.floor(Math.random() * folderBgLibrary.length);
+          await applyFolderBgToBook(state.selectedIndex, randIdx);
+          renderCurrentPoster();
+          showToast(`नया डिज़ाइन (#${randIdx + 1}: ${folderBgLibrary[randIdx].name}) चुना गया!`);
+        });
+
+        document.getElementById("btnAutoAssignAllBooksBg").addEventListener("click", async () => {
+          if (folderBgLibrary.length === 0) return;
+          const step = Math.max(1, Math.floor(folderBgLibrary.length / Math.max(1, state.books.length)));
+          const offset = Math.floor(Math.random() * folderBgLibrary.length);
+          state.books.forEach((b, i) => {
+            b.folderBgIndex = (offset + i * step) % folderBgLibrary.length;
+            b.customBgImg = null;
+          });
+          await applyFolderBgToBook(state.selectedIndex, state.books[state.selectedIndex].folderBgIndex);
+          renderCurrentPoster();
+          showToast(`सभी ${state.books.length} पुस्तकों के लिए फ़ोल्डर से अलग-अलग ऑटो डिज़ाइन सेट हो गए!`);
+        });
+
+        document.getElementById("btnAddMoreLogo").addEventListener("click", () => {
+          const nextIdx = state.logos.length;
+          const defSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect x="14" y="14" width="212" height="212" rx="36" fill="#fef3c7" stroke="#d97706" stroke-width="8" stroke-dasharray="16 10"/><path d="M120 72v64M92 100l28-28 28 28" stroke="#b45309" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="120" y="176" text-anchor="middle" font-size="28" font-weight="900" fill="#78350f">लोगो ${nextIdx + 1}</text></svg>`;
+          const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(defSvg);
+          const defaultPositions = [
+            { x: 14, y: 11 },
+            { x: 86, y: 11 },
+            { x: 14, y: 89 },
+            { x: 86, y: 89 },
+            { x: 50, y: 11 },
+            { x: 50, y: 89 }
+          ];
+          const pos = defaultPositions[nextIdx % defaultPositions.length];
+          state.logos.push(createLogoItem(nextIdx, src, pos.x, pos.y, 17, true, true));
+          state.selectedLogoIndex = nextIdx;
+          saveLogosToStorage();
+          renderLogosManagerUI();
+          renderCurrentPoster();
+          showToast(`लोगो ${nextIdx + 1} जुड़ गया! अब इसका फ़ोटो बदलें और कहीं भी सेट करें।`);
+        });
+
+        document.getElementById("rangeLogoX").addEventListener("input", (e) => {
+          const logo = state.logos[state.selectedLogoIndex];
+          if (!logo) return;
+          logo.xPct = Number(e.target.value);
+          document.getElementById("lblLogoX").textContent = `${logo.xPct}%`;
+          saveLogosToStorage();
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangeLogoY").addEventListener("input", (e) => {
+          const logo = state.logos[state.selectedLogoIndex];
+          if (!logo) return;
+          logo.yPct = Number(e.target.value);
+          document.getElementById("lblLogoY").textContent = `${logo.yPct}%`;
+          saveLogosToStorage();
+          renderCurrentPoster();
+        });
+
+        document.getElementById("rangeLogoSize").addEventListener("input", (e) => {
+          const logo = state.logos[state.selectedLogoIndex];
+          if (!logo) return;
+          logo.sizePct = Number(e.target.value);
+          document.getElementById("lblLogoSize").textContent = `${logo.sizePct}%`;
+          saveLogosToStorage();
+          renderCurrentPoster();
+        });
+
+        document.querySelectorAll(".btnLogoQuickPos").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const logo = state.logos[state.selectedLogoIndex];
+            if (!logo) return;
+            const pos = btn.getAttribute("data-pos");
+            if (pos === "top-left") { logo.xPct = 14; logo.yPct = 11; }
+            else if (pos === "top-center") { logo.xPct = 50; logo.yPct = 11; }
+            else if (pos === "top-right") { logo.xPct = 86; logo.yPct = 11; }
+            else if (pos === "bottom-left") { logo.xPct = 14; logo.yPct = 89; }
+            else if (pos === "bottom-right") { logo.xPct = 86; logo.yPct = 89; }
+            syncActiveLogoControlsUI();
+            saveLogosToStorage();
+            renderCurrentPoster();
+          });
+        });
+
+        const previewCanvas = document.getElementById("posterPreviewCanvas");
+        let draggingLogoIdx = -1;
+
+        function getCanvasPctCoords(clientX, clientY) {
+          const rect = previewCanvas.getBoundingClientRect();
+          const xPct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+          const yPct = Math.max(4, Math.min(96, ((clientY - rect.top) / rect.height) * 100));
+          return { xPct, yPct };
+        }
+
+        function findLogoAtPct(xPct, yPct) {
+          for (let i = state.logos.length - 1; i >= 0; i--) {
+            const l = state.logos[i];
+            if (!l.visible) continue;
+            const halfW = l.sizePct * 0.55;
+            const halfH = (l.sizePct / 1.4142) * 0.55;
+            if (Math.abs(xPct - l.xPct) <= halfW && Math.abs(yPct - l.yPct) <= halfH) {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        previewCanvas.addEventListener("mousedown", (e) => {
+          const { xPct, yPct } = getCanvasPctCoords(e.clientX, e.clientY);
+          const hit = findLogoAtPct(xPct, yPct);
+          if (hit !== -1) {
+            draggingLogoIdx = hit;
+            state.selectedLogoIndex = hit;
+            renderLogosManagerUI();
+            syncActiveLogoControlsUI();
+          }
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (draggingLogoIdx === -1) return;
+          const { xPct, yPct } = getCanvasPctCoords(e.clientX, e.clientY);
+          state.logos[draggingLogoIdx].xPct = Math.round(xPct * 10) / 10;
+          state.logos[draggingLogoIdx].yPct = Math.round(yPct * 10) / 10;
+          syncActiveLogoControlsUI();
+          renderCurrentPoster();
+        });
+
+        window.addEventListener("mouseup", () => {
+          if (draggingLogoIdx !== -1) {
+            draggingLogoIdx = -1;
+            saveLogosToStorage();
+          }
+        });
+
+        previewCanvas.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          const { xPct, yPct } = getCanvasPctCoords(t.clientX, t.clientY);
+          const hit = findLogoAtPct(xPct, yPct);
+          if (hit !== -1) {
+            draggingLogoIdx = hit;
+            state.selectedLogoIndex = hit;
+            renderLogosManagerUI();
+            syncActiveLogoControlsUI();
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        previewCanvas.addEventListener("touchmove", (e) => {
+          if (draggingLogoIdx === -1) return;
+          const t = e.touches[0];
+          if (!t) return;
+          const { xPct, yPct } = getCanvasPctCoords(t.clientX, t.clientY);
+          state.logos[draggingLogoIdx].xPct = Math.round(xPct * 10) / 10;
+          state.logos[draggingLogoIdx].yPct = Math.round(yPct * 10) / 10;
+          syncActiveLogoControlsUI();
+          renderCurrentPoster();
+          e.preventDefault();
+        }, { passive: false });
+
+        previewCanvas.addEventListener("touchend", () => {
+          if (draggingLogoIdx !== -1) {
+            draggingLogoIdx = -1;
+            saveLogosToStorage();
+          }
+        });
+
+        document.getElementById("singleCoverInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            state.books[state.selectedIndex].coverImg = await loadImageFromFile(file);
+            renderCurrentPoster();
+            showToast("कवर फ़ोटो जुड़ गया!");
+          } catch (err) {
+            showToast("कवर फ़ोटो लोड नहीं हो सका।");
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("singleBookBgInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            state.books[state.selectedIndex].customBgImg = await loadImageFromFile(file);
+            renderCurrentPoster();
+            showToast(`पुस्तक #${state.books[state.selectedIndex].id} का अलग बैकग्राउंड लग गया!`);
+          } catch (err) {
+            showToast("बैकग्राउंड फ़ोटो लोड नहीं हो सका।");
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("btnRemoveSingleCover").addEventListener("click", () => {
+          state.books[state.selectedIndex].coverImg = null;
+          renderCurrentPoster();
+          showToast("कवर फ़ोटो हटा दिया गया।");
+        });
+
+        document.getElementById("bulkCoversInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+          let attached = 0;
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const match = f.name.match(/^(\d+)/);
+            const targetIdx = match ? Number(match[1]) - 1 : i;
+            if (targetIdx >= 0 && targetIdx < 2000) {
+              ensureBookCapacity(targetIdx + 1);
+              try {
+                state.books[targetIdx].coverImg = await loadImageFromFile(f);
+                attached++;
+              } catch (err) {}
+            }
+          }
+          renderCurrentPoster();
+          renderBooksTable(document.getElementById("searchBooksInput").value);
+          showToast(`${attached} पुस्तकों के कवर फ़ोटो जुड़ गए (कुल ${state.books.length} पोस्टर)!`);
+          e.target.value = "";
+        });
+
+        document.getElementById("searchBooksInput").addEventListener("input", (e) => {
+          renderBooksTable(e.target.value);
+        });
+
+        document.getElementById("btnDownloadSinglePng").addEventListener("click", () => {
+          const book = state.books[state.selectedIndex];
+          const exp = createExportCanvas();
+          renderPosterToCanvas(exp, book);
+          const link = document.createElement("a");
+          link.download = `${String(book.id).padStart(3, "0")}_${book.title}.png`;
+          link.href = exp.toDataURL("image/png");
+          link.click();
+        });
+
+        document.getElementById("btnDownloadSinglePdf").addEventListener("click", () => {
+          const { jsPDF } = window.jspdf;
+          const book = state.books[state.selectedIndex];
+          const exp = createExportCanvas();
+          renderPosterToCanvas(exp, book);
+          const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+          pdf.addImage(exp.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 210, 297);
+          pdf.save(`${String(book.id).padStart(3, "0")}_${book.title}.pdf`);
+        });
+
+        document.getElementById("btnDownloadAllZip").addEventListener("click", async () => {
+          const zip = new JSZip();
+          const exp = createExportCanvas();
+          const total = state.books.length;
+          setProgress(true, `सभी ${total} पोस्टर ZIP में तैयार हो रहे हैं...`, 0);
+
+          for (let i = 0; i < total; i++) {
+            const book = state.books[i];
+            if (book.folderBgIndex >= 0 && !book.customBgImg) {
+              await applyFolderBgToBook(i, book.folderBgIndex);
+            }
+            renderPosterToCanvas(exp, book);
+            const blob = await new Promise((res) => exp.toBlob(res, "image/png"));
+            zip.file(`${String(book.id).padStart(3, "0")}_${book.title}.png`, blob);
+            const pct = Math.round(((i + 1) / total) * 100);
+            setProgress(true, `ZIP तैयार हो रही है (${i + 1}/${total})...`, pct);
+            await new Promise((r) => setTimeout(r, 8));
+          }
+
+          const content = await zip.generateAsync({ type: "blob" });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(content);
+          link.download = `PustakPostar_${total}_A4_Posters.zip`;
+          link.click();
+          setProgress(false);
+          showToast(`सभी ${total} पोस्टर की ZIP फ़ाइल डाउनलोड हो गई!`);
+        });
+
+        document.getElementById("btnDownloadAllPdf").addEventListener("click", async () => {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+          const exp = createExportCanvas();
+          const total = state.books.length;
+          setProgress(true, `सभी ${total} पोस्टर की एक ही A4 PDF बन रही है...`, 0);
+
+          for (let i = 0; i < total; i++) {
+            const book = state.books[i];
+            if (book.folderBgIndex >= 0 && !book.customBgImg) {
+              await applyFolderBgToBook(i, book.folderBgIndex);
+            }
+            renderPosterToCanvas(exp, book);
+            if (i > 0) pdf.addPage("a4", "portrait");
+            pdf.addImage(exp.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
+            const pct = Math.round(((i + 1) / total) * 100);
+            setProgress(true, `PDF पेज जुड़ रहे हैं (${i + 1}/${total})...`, pct);
+            await new Promise((r) => setTimeout(r, 8));
+          }
+
+          pdf.save(`PustakPostar_${total}_A4_Posters.pdf`);
+          setProgress(false);
+          showToast(`सभी ${total} पोस्टर की प्रिंट-रेडी A4 PDF डाउनलोड हो गई!`);
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        initPermanentLogos();
+        bindEvents();
+        syncColorInputsUI();
+        syncFormWithSelectedBook();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => renderCurrentPoster());
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
